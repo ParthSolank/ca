@@ -55,8 +55,6 @@ class Page extends React.Component {
                                             :
                                             <div>
                                                 <Dropdown.Item as={NavLink} to="/login" text="login"/>
-                                                <Divider/>
-                                                <Dropdown.Item as={NavLink} to="/register" text="register"/>
                                             </div>
                                         }
                                     </Dropdown.Menu>
@@ -86,9 +84,7 @@ class Page extends React.Component {
                                     : <Button.Group>
                                         <Button as={Link} to="/login" replace positive compact
                                                 style={{lineHeight: '2em'}}>Login</Button>
-                                        <Button.Or/>
-                                        <Button as={Link} to="/register" replace color='blue' compact
-                                                style={{lineHeight: '2em'}}>Register</Button>
+                                        
                                     </Button.Group>
                                 }
                             </Menu.Menu>

@@ -4,6 +4,9 @@ namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Foundation\Auth\AuthenticatesUsers;
+use JWTAuth;
+use Tymon\JWTAuth\Exceptions\JWTException;
+use App\User;
 
 class LoginController extends Controller
 {
@@ -25,7 +28,7 @@ class LoginController extends Controller
      *
      * @var string
      */
-    protected $redirectTo = '/dashboard';
+    protected $redirectTo = 'admin/dashboard';
 
     /**
      * Create a new controller instance.
@@ -77,4 +80,61 @@ class LoginController extends Controller
 
 		return $this->sendFailedLoginResponse($request);
 	}
+	
+	public function frontLogin(\Illuminate\Http\Request $request)
+    {
+		$user =  User::where('email', $request->get('email'))->get();
+		if($user->isNotEmpty()){
+			$user = User::find($user[0]->id);
+			if(!$user->inRole('user')){
+				return response()->json([
+						"error" => "invalid_credentials",
+						"message" => "You do not have access."
+					], 401);
+			}
+			
+			if($user->inRole('user') && $user->status == 'inactive'){
+				return response()->json([
+						"error" => "invalid_credentials",
+						"message" => "You do not have access."
+					], 401);
+			}
+		}
+		
+        // grab credentials from the request
+        $credentials = $request->only('email', 'password');
+
+        try {
+            // attempt to verify the credentials and create a token for the user
+            if (! $token = JWTAuth::attempt($credentials)) {
+                return response()->json([
+                    "error" => "invalid_credentials",
+                    "message" => "The user credentials were incorrect. "
+                ], 401);
+            }
+        } catch (JWTException $e) {
+            // something went wrong whilst attempting to encode the token
+            return response()->json([
+                "error" => "could_not_create_token",
+                "message" => "Enable to process request."
+            ], 422);
+        }
+
+        // all good so return the token
+        $user =  User::where('email', $request->get('email'))->get();
+        return response()->json([
+            'user'  => $user,
+            'token' => $token,
+        ],200);
+
+    }
+	
+	public function logout(\Illuminate\Http\Request $request)
+    {
+        $this->guard()->logout();
+
+        $request->session()->invalidate();
+
+        return redirect('/admin/login');
+    }
 }

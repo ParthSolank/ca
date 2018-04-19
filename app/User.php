@@ -14,7 +14,7 @@ class User extends Authenticatable
     ];
 
     protected $hidden = [
-        'password', 'remember_token', 'updated_at', 'parent_user'
+        'password', 'remember_token', 'updated_at', 'parent_user', 'created_at'
     ];
 	
 	public function roles()

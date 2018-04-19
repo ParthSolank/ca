@@ -3,13 +3,19 @@ import logger from 'redux-logger'
 import RootReducer from './reducers'
 import ReduxThunk from 'redux-thunk'
 import {persistReducer, persistStore} from 'redux-persist'
+import storage from 'redux-persist/lib/storage'
 
+const persistConfig = {
+  key: 'root',
+  storage,
+}
+
+const persistedReducer = persistReducer(persistConfig, RootReducer)
 
 const store = createStore(
-    RootReducer,
+    persistedReducer,
     compose(
         applyMiddleware(ReduxThunk,logger),
-        //persistReducer()
     )
 );
 persistStore(store);

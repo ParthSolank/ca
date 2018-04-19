@@ -4,6 +4,7 @@ import Register from '../pages/register'
 import ForgotPassword from '../pages/forgotPassword'
 import ResetPassword from '../pages/resetPassword'
 import Dashboard from '../pages/dashboard'
+import Document from '../pages/document'
 import NoMatch from '../pages/noMatch'
 
 const routes = [
@@ -14,34 +15,22 @@ const routes = [
         component: Home
     },
     {
-        path: '/login/:social',
-        exact: false,
-        auth: false,
-        component: Home
-    },
-    {
         path: '/login',
         exact: true,
         auth: false,
         component: Login
     },
-    {
-        path: '/register',
+	{
+        path: '/document',
         exact: true,
-        auth: false,
-        component: Register
+        auth: true,
+        component: Document
     },
-    {
-        path: '/forgot-password',
+	{
+        path: '/document/:id',
         exact: true,
-        auth: false,
-        component: ForgotPassword
-    },
-    {
-        path: '/reset-password/:token/:email',
-        exact: true,
-        auth: false,
-        component: ResetPassword
+        auth: true,
+        component: Document
     },
     {
         path: '/dashboard',

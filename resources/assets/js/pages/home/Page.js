@@ -82,7 +82,6 @@ class Page extends React.Component {
                         <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit.</p>
                     </Container>
                     <Container className="step-container">
-                        <Responsive minWidth={992}>
                             <Grid columns={1} padded="horizontally">
                                 <Grid.Row>
                                     <Grid.Column>
@@ -110,7 +109,6 @@ class Page extends React.Component {
                                     </Grid.Column>
                                 </Grid.Row>
                             </Grid>
-                        </Responsive>
                     </Container>
                 </div>
             </div>
