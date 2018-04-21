@@ -16,10 +16,12 @@ class CreateUsersTable extends Migration
 		Schema::defaultStringLength(191);
         Schema::create('users', function (Blueprint $table) {
             $table->increments('id');
+			$table->unsignedInteger('parent_user');
             $table->string('name');
             $table->string('email')->unique();
             $table->string('password');
             $table->rememberToken();
+			$table->enum('status', array('active', 'inactive'))->default('active');
             $table->timestamps();
         });
     }

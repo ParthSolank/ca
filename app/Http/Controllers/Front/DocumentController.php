@@ -2,7 +2,9 @@
 namespace App\Http\Controllers\Front;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 use App\Document;
+use App\DocumentFiles;
 use Validator;
 use JWTAuth;
 use Tymon\JWTAuthExceptions\JWTException;
@@ -25,7 +27,11 @@ class DocumentController extends Controller {
 		
 		if(!empty($filtered)){
 			foreach($filtered as $filter){
-				$query->where($filter->id, 'like', $filter->value . '%');
+				if($filter->id == 'created_at') {
+					$query->whereRaw("DATE_FORMAT(created_at,'%d-%m-%Y') like ?", ["%".$filter->value."%"]);
+				} else {
+					$query->where($filter->id, 'like', $filter->value . '%');
+				}
 			}
 		}
 		
@@ -48,7 +54,7 @@ class DocumentController extends Controller {
 	public function featchData($id)
     {
 		$user = JWTAuth::parseToken()->authenticate();
-		$document = Document::where([
+		$document = Document::with('files')->where([
 					['user_id', '=', $user->id],
 					['id', '=', $id],
 				])->first();
@@ -73,6 +79,7 @@ class DocumentController extends Controller {
 		$validator = Validator::make($request->all(), [
             'name' => 'required',
             'document_type' => 'required|in:Purchase Bill,Sales Bill,Expense Bill,Deposit Slip,Payment,Others',
+			'document_file.*' => 'required|mimes:jpg,jpeg,png,pdf'
         ]);
 		
 		if ($validator->fails()) {
@@ -88,6 +95,15 @@ class DocumentController extends Controller {
 			'document_type' => $request->input('document_type'),
 		]);
 		
+		foreach ($request->document_file as $document_file) {
+			$file_name = $document_file->store('documents');
+			DocumentFiles::create([
+				'document_id' => $document->id,
+				'ori_name' => $document_file->getClientOriginalName(),
+				'file_name' => $file_name
+			]);
+		}
+		
 		return response()->json([
             'document'  => $document,
 			'message'	=> 'Successfully added.'
@@ -99,6 +115,7 @@ class DocumentController extends Controller {
 		$validator = Validator::make($request->all(), [
             'name' => 'required',
             'document_type' => 'required|in:Purchase Bill,Sales Bill,Expense Bill,Deposit Slip,Payment,Others',
+			'document_file.*' => 'sometimes|required|mimes:jpg,jpeg,png,pdf'
         ]);
 		
 		if ($validator->fails()) {
@@ -111,9 +128,77 @@ class DocumentController extends Controller {
 		$data = $request->only('name', 'document_type');
 		$document->fill($data)->save();
 		
+		foreach ($request->document_file as $document_file) {
+			$file_name = $document_file->store('documents');
+			DocumentFiles::create([
+				'document_id' => $document->id,
+				'ori_name' => $document_file->getClientOriginalName(),
+				'file_name' => $file_name
+			]);
+		}
+		
 		return response()->json([
             'document'  => $document,
 			'message'	=> 'Successfully added.'
         ], 200);
+	}
+	
+	public function destroy($id)
+    {
+		$user = JWTAuth::parseToken()->authenticate();
+		$document = Document::with('files')->where([
+					['user_id', '=', $user->id],
+					['id', '=', $id],
+				])->first();
+		
+		if($document){
+			
+			if($document->files->isNotEmpty()){
+				foreach($document->files as $file){
+					Storage::delete($file->file_name);
+					DocumentFiles::find($file->id)->delete();
+				}
+			}
+			
+			$document->delete();
+			
+			return response()->json([
+				'document'  => null,
+				'message'	=> 'Successfully deleted.'
+			], 200);
+		}
+		
+		return response()->json([
+			"error" => "not_found",
+			"message" => "Not Found."
+		], 422);
+	}
+	
+	public function deleteFile($document, $file)
+    {
+		$user = JWTAuth::parseToken()->authenticate();
+		$document = Document::where([
+					['user_id', '=', $user->id],
+					['id', '=', $document],
+				])->first();
+		
+		if($document){
+			$file = DocumentFiles::find($file);
+			
+			if($file) {
+				Storage::delete($file->file_name);
+				$file->delete();
+				
+				return response()->json([
+					'document'  => null,
+					'message'	=> 'Successfully deleted.'
+				], 200);
+			}
+		}
+		
+		return response()->json([
+			"error" => "not_found",
+			"message" => "Not Found."
+		], 422);
 	}
 }

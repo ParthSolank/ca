@@ -27,7 +27,6 @@ class Page extends React.Component {
 	
 	fetchData(state, instance) {
 		this.setState({ loading: true });
-		
 		this.props.dispatch(DocumentService.data(
 			state.pageSize,
 			state.page,
@@ -54,12 +53,19 @@ class Page extends React.Component {
 	  const value = event.target.value;
 	  this.setState({
 		open: false,
-		loading: true
+		loading: true,
 	  });
-	  this.fetchData(this.state);
-	  /* this.props.dispatch(DocumentService.store(fields))
+		this.props.dispatch(DocumentService.deleteData(this.state.delete_id))
 		.then((response) => {
-		}) */
+			this.props.dispatch(DocumentService.data(10, 0, [], [])
+			).then((res) => {
+				this.setState({
+					data: res.data.data,
+					pages: res.data.last_page,
+					loading: false
+				});
+			});
+		})
   }
   
   close(event) {
@@ -90,6 +96,11 @@ class Page extends React.Component {
             {
               Header: "Document Type",
               accessor: "document_type",
+			  filterable: true,
+            },
+			{
+              Header: "Date",
+              accessor: "created_at",
 			  filterable: true,
             },
             {

@@ -2,9 +2,17 @@ import Http from '../Http'
 import * as action from '../store/actions'
 
 export function store(fields) {
+	var formData = new FormData();
+	formData.append("name", fields.name);
+	formData.append("document_type", fields.document_type);
+	
+	var files = fields.document_file;
+	for (var i = 0; i < files.length; i++) {
+		formData.append("document_file["+i+"]", files[i])
+	}
     return dispatch => (
         new Promise((resolve, reject) => {
-            Http.post('api/document', fields)
+            Http.post('api/document', formData)
                 .then(res => {
                     //dispatch(action.createDocument(res.data));
                     return resolve(res.data);
@@ -60,9 +68,55 @@ export function featchData(id) {
 }
 
 export function update(fields, id) {
+	var formData = new FormData();
+	formData.append("name", fields.name);
+	formData.append("document_type", fields.document_type);
+	
+	var files = fields.document_file;
+	for (var i = 0; i < files.length; i++) {
+		formData.append("document_file["+i+"]", files[i])
+	}
     return dispatch => (
         new Promise((resolve, reject) => {
-            Http.put('../api/document/' + id, fields)
+            Http.post('../api/document/' + id, formData)
+                .then(res => {
+                    return resolve(res.data);
+                })
+                .catch(err => {
+                    const statusCode = err.response.status;
+                    const data = {
+                        error: err.response.data.message,
+                        statusCode,
+                    };
+                    return reject(data);
+                })
+        })
+    )
+}
+
+export function deleteData(id) {
+	return dispatch => (
+        new Promise((resolve, reject) => {
+            Http.delete('../api/document/' + id)
+                .then(res => {
+                    return resolve(res.data);
+                })
+                .catch(err => {
+                    const statusCode = err.response.status;
+                    const data = {
+                        error: err.response.data.message,
+                        statusCode,
+                    };
+                    return reject(data);
+                })
+        })
+    )
+}
+
+export function deleteFile(doc, id) {
+	return dispatch => (
+        new Promise((resolve, reject) => {
+            Http.delete('../api/document/file/' + doc + '/' + id)
                 .then(res => {
                     return resolve(res.data);
                 })

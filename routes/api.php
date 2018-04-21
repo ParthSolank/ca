@@ -21,5 +21,7 @@ Route::group(['prefix'=> 'document'],function(){
     Route::post("/",'Front\DocumentController@store');
     Route::get("/",'Front\DocumentController@data');
     Route::get("/{id}",'Front\DocumentController@featchData');
-	Route::put("/{document}",'Front\DocumentController@update');
+	Route::post("/{document}",'Front\DocumentController@update');
+	Route::delete("/{id}",'Front\DocumentController@destroy');
+	Route::delete("/file/{document}/{file}",'Front\DocumentController@deleteFile');
 });

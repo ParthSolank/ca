@@ -1,12 +1,13 @@
 import React from 'react'
 import {
-    Button, Divider, Dimmer, Form, Grid, Header, Icon, Loader, Message, Segment, Container
+    Button, Divider, Dimmer, Form, Grid, Header, Icon, Loader, Message, Segment, Container, List, Image
 } from 'semantic-ui-react'
 import { browserHistory } from 'react-router'
 import {Link, Redirect} from 'react-router-dom'
 import PageHeader from '../../common/pageHeader'
 import * as DocumentService from '../../services/documentService'
 import Validator from 'ree-validate'
+import Wcst from '../../wcst'
 
 class Page extends React.Component {
     constructor(props) {
@@ -21,6 +22,7 @@ class Page extends React.Component {
             fields: {
                 name: '',
                 document_type: '',
+                document_file: '',
             },
             responseError: {
                 isError: false,
@@ -30,13 +32,17 @@ class Page extends React.Component {
 			id: this.props.match.params.id,
             isLoading: false,
             isRedirect: false,
-            errors: this.validator.errors
+            errors: this.validator.errors,
+            imageError: false,
+			files: []
         };
         this.handleChange = this.handleChange.bind(this);
+        this.handleFileChange = this.handleFileChange.bind(this);
         this.handleSubmit = this.handleSubmit.bind(this);
 		
 		if (this.state.id) {
 			this.featchData(this.state.id);
+			this.removeDocument = this.removeDocument.bind(this);
 		}
     }
 	
@@ -47,7 +53,9 @@ class Page extends React.Component {
 					fields: {
 						name: response.data.name,
 						document_type: response.data.document_type,
+						document_file: '',
 					},
+					files: response.data.files
                 });
 		})
 		.catch(({error}) => {
@@ -59,8 +67,8 @@ class Page extends React.Component {
 	
 	handleChange(event) {
         const name = event.target.name;
-        const value = event.target.value;
-
+		const value = event.target.value;
+		
         const {fields} = this.state;
         fields[name] = value;
         this.validator.validate(name, value)
@@ -69,17 +77,39 @@ class Page extends React.Component {
                 this.setState({errors, fields})
             })
     }
+	
+	handleFileChange(event) {
+        const name = event.target.name;
+		const value = event.target.files;
+		
+        const {fields} = this.state;
+        fields[name] = value;
+    }
 
     handleSubmit(event) {
         event.preventDefault();
         const {fields} = this.state;
+		
         this.validator.validateAll(fields)
             .then(success => {
                 if (success) {
-                    this.setState({
-                        isLoading: true
-                    });
-                    this.submit(fields);
+					if(this.state.id){
+						this.setState({
+							isLoading: true
+						});
+						this.submit(fields);
+					} else {
+						if(fields.document_file.length > 0){
+							this.setState({
+								isLoading: true
+							});
+							this.submit(fields);
+						} else {
+							this.setState({
+								imageError: true
+							});
+						}
+					}
                 } else {
 					const {errors} = this.validator;
 					this.setState({errors, fields})
@@ -133,6 +163,25 @@ class Page extends React.Component {
             isLoading: false
         });
     }
+	
+	removeDocument(event) {
+		const id = event.target.value;
+		this.setState({
+            isLoading: true
+        });
+		this.props.dispatch(DocumentService.deleteFile(this.state.id, id))
+		.then((response) => {
+			const files = this.state.files;
+			const index = files.findIndex(a => a.id == id);
+			
+			files.splice(index, 1);
+			
+			this.setState({
+				files: files,
+				isLoading: false
+			});
+		})
+	}
 
     render() {
 		if(this.state.isRedirect){
@@ -141,6 +190,28 @@ class Page extends React.Component {
             )
 		}
 		const {errors} = this.state;
+		
+		if(this.state.id && this.state.files){
+			var document_file_html = [];
+			this.state.files.map(file => {
+			var ext = file.file_name.split(".").pop();
+			if(ext == 'pdf'){
+				var file_url  = Wcst.server_url + 'dist/img/doc-icon.png';
+			} else {
+				var file_url  = Wcst.server_url + 'storage/' + file.file_name;
+			}
+			document_file_html.push(
+				<List.Item key={file.id}>
+					<List.Content floated='right'>
+						<Button onClick={this.removeDocument} value={file.id}>Delete</Button>
+					</List.Content>
+					<Image size='mini' src={file_url} />
+					<List.Content>{file.ori_name}</List.Content>
+				</List.Item>
+			);
+    });
+		}
+		
         return (
             <div>
                 <PageHeader heading="Document"/>
@@ -182,6 +253,18 @@ class Page extends React.Component {
 								{errors.has('document_type') && <Header size='tiny' className='custom-error' color='red'>
                                     {errors.first('document_type')}
                                 </Header>}
+								<div className="field">
+									<label>Files</label>
+									<input name="document_file" type="file" accept=".jpg,.jpeg,.png,.pdf" multiple={true} onChange={this.handleFileChange} />
+								</div>
+								{this.state.imageError && <Header size='tiny' className='custom-error' color='red'>
+                                    File is required.
+                                </Header>}
+								
+								{this.state.files && <List celled>
+								{document_file_html}
+								</List>}
+								
                                 <Button positive onClick={this.handleSubmit}>{this.state.id ? 'Update' : 'Submit'}</Button>
 								<Button negative as={Link} to="/dashboard" floated='right'>Back</Button>
 							</Form>

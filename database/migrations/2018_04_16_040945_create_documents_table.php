@@ -17,7 +17,7 @@ class CreateDocumentsTable extends Migration
             $table->increments('id');
 			$table->unsignedInteger('user_id');
 			$table->string('name');
-			$table->enum('document_type', ['purchase_bill', 'sales_bill', 'expense_bill', 'deposit_slip', 'payment', 'other']);
+			$table->string('document_type', 20);
             $table->timestamps();
 			
 			$table->foreign('user_id')->references('id')->on('users');
