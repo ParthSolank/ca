@@ -126,16 +126,21 @@ class DocumentController extends Controller {
         }
 		
 		$data = $request->only('name', 'document_type');
-		$document->fill($data)->save();
 		
-		foreach ($request->document_file as $document_file) {
-			$file_name = $document_file->store('documents');
-			DocumentFiles::create([
-				'document_id' => $document->id,
-				'ori_name' => $document_file->getClientOriginalName(),
-				'file_name' => $file_name
-			]);
+		if($request->has('document_file')){
+			foreach ($request->file('document_file') as $document_file) {
+				$file_name = $document_file->store('documents');
+				DocumentFiles::create([
+					'document_id' => $document->id,
+					'ori_name' => $document_file->getClientOriginalName(),
+					'file_name' => $file_name
+				]);
+			}
+			
+			$data['status'] = 'unread';
 		}
+		
+		$document->fill($data)->save();
 		
 		return response()->json([
             'document'  => $document,

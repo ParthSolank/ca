@@ -1,6 +1,6 @@
 import React from 'react'
 import {
-    Button, Divider, Dimmer, Form, Grid, Header, Icon, Loader, Message, Segment, Container, Modal
+    Button, Divider, Dimmer, Form, Grid, Header, Icon, Loader, Message, Segment, Container, Modal, Label
 } from 'semantic-ui-react'
 import {Link} from 'react-router-dom'
 import PageHeader from '../../common/pageHeader'
@@ -102,6 +102,18 @@ class Page extends React.Component {
               Header: "Date",
               accessor: "created_at",
 			  filterable: true,
+            },
+			{
+              Header: "Status",
+              accessor: "status",
+			  filterable: false,
+			  sortable: false,
+			  Cell: ({value}) => (
+				<span>
+				{(value == 'unread') ? <Label size='mini' color='red'>Unread</Label> : 
+				<Label size='mini' color='green'>Read</Label>}
+				</span>
+			  )
             },
             {
               Header: "Action",

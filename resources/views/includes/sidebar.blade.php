@@ -9,9 +9,9 @@
         </div>
       </div>
       <ul class="sidebar-menu" data-widget="tree">
-        <li class="{{ Request::is('dashboard') ? 'active' : '' }}"><a href="{{ route('dashboard') }}"><i class="fa fa-dashboard"></i> <span>Dashboard</span></a></li>
+        <li class="{{ Request::is('admin/dashboard') ? 'active' : '' }}"><a href="{{ route('dashboard') }}"><i class="fa fa-dashboard"></i> <span>Dashboard</span></a></li>
 		
-		<li class="{{ Request::is('user') ? 'active' : '' }}">
+		<li class="{{ Request::is('admin/user') ? 'active' : '' }}">
           <a href="{{ route('user.index') }}"><i class="fa fa-user"></i> 
 		  @can('see-only-super')
 			<span>Admin User</span>
@@ -24,6 +24,16 @@
               </span>
           </a>
         </li>
+		@can('see-only-admin')
+		<li class="{{ Request::is('admin/document') ? 'active' : '' }}">
+          <a href="{{ route('document.index') }}"><i class="fa fa-user"></i>
+			<span>Documents</span>
+            <span class="pull-right-container">
+              <small class="label pull-right bg-red">{{ $counts['unread_doc'] }}</small>
+            </span>
+          </a>
+        </li>
+		@endcan
       </ul>
     </section>
 </aside>

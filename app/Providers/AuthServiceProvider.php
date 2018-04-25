@@ -34,5 +34,8 @@ class AuthServiceProvider extends ServiceProvider
 		Gate::define('user-access', function ($user, $child_user) {
 			return $user->id == $child_user->parent_user;
 		});
+		Gate::define('document-access', function ($user, $document) {
+			return $user->id == $document;
+		});
     }
 }

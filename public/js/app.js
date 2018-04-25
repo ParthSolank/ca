@@ -2400,7 +2400,7 @@ module.exports = emptyFunction;
 /* harmony import */ var __WEBPACK_IMPORTED_MODULE_6__addons_Ref__ = __webpack_require__(246);
 /* unused harmony reexport Ref */
 /* harmony import */ var __WEBPACK_IMPORTED_MODULE_7__addons_Responsive__ = __webpack_require__(967);
-/* harmony reexport (binding) */ __webpack_require__.d(__webpack_exports__, "n", function() { return __WEBPACK_IMPORTED_MODULE_7__addons_Responsive__["a"]; });
+/* harmony reexport (binding) */ __webpack_require__.d(__webpack_exports__, "o", function() { return __WEBPACK_IMPORTED_MODULE_7__addons_Responsive__["a"]; });
 /* harmony import */ var __WEBPACK_IMPORTED_MODULE_8__addons_Select__ = __webpack_require__(439);
 /* unused harmony reexport Select */
 /* harmony import */ var __WEBPACK_IMPORTED_MODULE_9__addons_TextArea__ = __webpack_require__(448);
@@ -2442,7 +2442,7 @@ module.exports = emptyFunction;
 /* harmony import */ var __WEBPACK_IMPORTED_MODULE_27__collections_Grid_GridRow__ = __webpack_require__(464);
 /* unused harmony reexport GridRow */
 /* harmony import */ var __WEBPACK_IMPORTED_MODULE_28__collections_Menu__ = __webpack_require__(433);
-/* harmony reexport (binding) */ __webpack_require__.d(__webpack_exports__, "k", function() { return __WEBPACK_IMPORTED_MODULE_28__collections_Menu__["a"]; });
+/* harmony reexport (binding) */ __webpack_require__.d(__webpack_exports__, "l", function() { return __WEBPACK_IMPORTED_MODULE_28__collections_Menu__["a"]; });
 /* harmony import */ var __WEBPACK_IMPORTED_MODULE_29__collections_Menu_MenuHeader__ = __webpack_require__(435);
 /* unused harmony reexport MenuHeader */
 /* harmony import */ var __WEBPACK_IMPORTED_MODULE_30__collections_Menu_MenuItem__ = __webpack_require__(247);
@@ -2450,7 +2450,7 @@ module.exports = emptyFunction;
 /* harmony import */ var __WEBPACK_IMPORTED_MODULE_31__collections_Menu_MenuMenu__ = __webpack_require__(437);
 /* unused harmony reexport MenuMenu */
 /* harmony import */ var __WEBPACK_IMPORTED_MODULE_32__collections_Message__ = __webpack_require__(1000);
-/* harmony reexport (binding) */ __webpack_require__.d(__webpack_exports__, "l", function() { return __WEBPACK_IMPORTED_MODULE_32__collections_Message__["a"]; });
+/* harmony reexport (binding) */ __webpack_require__.d(__webpack_exports__, "m", function() { return __WEBPACK_IMPORTED_MODULE_32__collections_Message__["a"]; });
 /* harmony import */ var __WEBPACK_IMPORTED_MODULE_33__collections_Message_MessageContent__ = __webpack_require__(465);
 /* unused harmony reexport MessageContent */
 /* harmony import */ var __WEBPACK_IMPORTED_MODULE_34__collections_Message_MessageHeader__ = __webpack_require__(466);
@@ -2504,13 +2504,13 @@ module.exports = emptyFunction;
 /* harmony import */ var __WEBPACK_IMPORTED_MODULE_58__elements_Input__ = __webpack_require__(250);
 /* unused harmony reexport Input */
 /* harmony import */ var __WEBPACK_IMPORTED_MODULE_59__elements_Label__ = __webpack_require__(167);
-/* unused harmony reexport Label */
+/* harmony reexport (binding) */ __webpack_require__.d(__webpack_exports__, "i", function() { return __WEBPACK_IMPORTED_MODULE_59__elements_Label__["a"]; });
 /* harmony import */ var __WEBPACK_IMPORTED_MODULE_60__elements_Label_LabelDetail__ = __webpack_require__(421);
 /* unused harmony reexport LabelDetail */
 /* harmony import */ var __WEBPACK_IMPORTED_MODULE_61__elements_Label_LabelGroup__ = __webpack_require__(422);
 /* unused harmony reexport LabelGroup */
 /* harmony import */ var __WEBPACK_IMPORTED_MODULE_62__elements_List__ = __webpack_require__(1010);
-/* harmony reexport (binding) */ __webpack_require__.d(__webpack_exports__, "i", function() { return __WEBPACK_IMPORTED_MODULE_62__elements_List__["a"]; });
+/* harmony reexport (binding) */ __webpack_require__.d(__webpack_exports__, "j", function() { return __WEBPACK_IMPORTED_MODULE_62__elements_List__["a"]; });
 /* harmony import */ var __WEBPACK_IMPORTED_MODULE_63__elements_List_ListContent__ = __webpack_require__(254);
 /* unused harmony reexport ListContent */
 /* harmony import */ var __WEBPACK_IMPORTED_MODULE_64__elements_List_ListDescription__ = __webpack_require__(169);
@@ -2524,7 +2524,7 @@ module.exports = emptyFunction;
 /* harmony import */ var __WEBPACK_IMPORTED_MODULE_68__elements_List_ListList__ = __webpack_require__(475);
 /* unused harmony reexport ListList */
 /* harmony import */ var __WEBPACK_IMPORTED_MODULE_69__elements_Loader__ = __webpack_require__(1012);
-/* harmony reexport (binding) */ __webpack_require__.d(__webpack_exports__, "j", function() { return __WEBPACK_IMPORTED_MODULE_69__elements_Loader__["a"]; });
+/* harmony reexport (binding) */ __webpack_require__.d(__webpack_exports__, "k", function() { return __WEBPACK_IMPORTED_MODULE_69__elements_Loader__["a"]; });
 /* harmony import */ var __WEBPACK_IMPORTED_MODULE_70__elements_Rail__ = __webpack_require__(1014);
 /* unused harmony reexport Rail */
 /* harmony import */ var __WEBPACK_IMPORTED_MODULE_71__elements_Reveal__ = __webpack_require__(1016);
@@ -2532,7 +2532,7 @@ module.exports = emptyFunction;
 /* harmony import */ var __WEBPACK_IMPORTED_MODULE_72__elements_Reveal_RevealContent__ = __webpack_require__(476);
 /* unused harmony reexport RevealContent */
 /* harmony import */ var __WEBPACK_IMPORTED_MODULE_73__elements_Segment__ = __webpack_require__(1018);
-/* harmony reexport (binding) */ __webpack_require__.d(__webpack_exports__, "o", function() { return __WEBPACK_IMPORTED_MODULE_73__elements_Segment__["a"]; });
+/* harmony reexport (binding) */ __webpack_require__.d(__webpack_exports__, "p", function() { return __WEBPACK_IMPORTED_MODULE_73__elements_Segment__["a"]; });
 /* harmony import */ var __WEBPACK_IMPORTED_MODULE_74__elements_Segment_SegmentGroup__ = __webpack_require__(478);
 /* unused harmony reexport SegmentGroup */
 /* harmony import */ var __WEBPACK_IMPORTED_MODULE_75__elements_Step__ = __webpack_require__(1019);
@@ -2574,7 +2574,7 @@ module.exports = emptyFunction;
 /* harmony import */ var __WEBPACK_IMPORTED_MODULE_93__modules_Embed__ = __webpack_require__(1022);
 /* unused harmony reexport Embed */
 /* harmony import */ var __WEBPACK_IMPORTED_MODULE_94__modules_Modal__ = __webpack_require__(426);
-/* harmony reexport (binding) */ __webpack_require__.d(__webpack_exports__, "m", function() { return __WEBPACK_IMPORTED_MODULE_94__modules_Modal__["a"]; });
+/* harmony reexport (binding) */ __webpack_require__.d(__webpack_exports__, "n", function() { return __WEBPACK_IMPORTED_MODULE_94__modules_Modal__["a"]; });
 /* harmony import */ var __WEBPACK_IMPORTED_MODULE_95__modules_Modal_ModalActions__ = __webpack_require__(431);
 /* unused harmony reexport ModalActions */
 /* harmony import */ var __WEBPACK_IMPORTED_MODULE_96__modules_Modal_ModalContent__ = __webpack_require__(430);
@@ -5819,7 +5819,7 @@ var PageHeader = function (_React$Component) {
         key: 'render',
         value: function render() {
             return __WEBPACK_IMPORTED_MODULE_0_react___default.a.createElement(
-                __WEBPACK_IMPORTED_MODULE_2_semantic_ui_react__["o" /* Segment */],
+                __WEBPACK_IMPORTED_MODULE_2_semantic_ui_react__["p" /* Segment */],
                 { inverted: true, className: 'page-header', textAlign: 'center', vertical: true },
                 __WEBPACK_IMPORTED_MODULE_0_react___default.a.createElement(
                     __WEBPACK_IMPORTED_MODULE_2_semantic_ui_react__["g" /* Header */],
@@ -58141,7 +58141,7 @@ var Page = function (_React$Component) {
                 'div',
                 null,
                 __WEBPACK_IMPORTED_MODULE_0_react___default.a.createElement(
-                    __WEBPACK_IMPORTED_MODULE_1_semantic_ui_react__["o" /* Segment */],
+                    __WEBPACK_IMPORTED_MODULE_1_semantic_ui_react__["p" /* Segment */],
                     {
                         inverted: true,
                         textAlign: 'center',
@@ -58152,7 +58152,7 @@ var Page = function (_React$Component) {
                         __WEBPACK_IMPORTED_MODULE_1_semantic_ui_react__["b" /* Container */],
                         { text: true },
                         __WEBPACK_IMPORTED_MODULE_0_react___default.a.createElement(
-                            __WEBPACK_IMPORTED_MODULE_1_semantic_ui_react__["n" /* Responsive */],
+                            __WEBPACK_IMPORTED_MODULE_1_semantic_ui_react__["o" /* Responsive */],
                             { minWidth: 769 },
                             __WEBPACK_IMPORTED_MODULE_0_react___default.a.createElement(__WEBPACK_IMPORTED_MODULE_1_semantic_ui_react__["g" /* Header */], {
                                 as: 'h2',
@@ -79158,7 +79158,7 @@ var Page = function (_React$Component) {
 
 
             if (isAuthenticated) {
-                return __WEBPACK_IMPORTED_MODULE_0_react___default.a.createElement(__WEBPACK_IMPORTED_MODULE_2_react_router_dom__["d" /* Redirect */], { to: from });
+                return __WEBPACK_IMPORTED_MODULE_0_react___default.a.createElement(__WEBPACK_IMPORTED_MODULE_2_react_router_dom__["d" /* Redirect */], { to: '/dashboard' });
             }
             var errors = this.state.errors;
 
@@ -79168,13 +79168,13 @@ var Page = function (_React$Component) {
                 null,
                 __WEBPACK_IMPORTED_MODULE_0_react___default.a.createElement(__WEBPACK_IMPORTED_MODULE_6__common_pageHeader__["a" /* default */], { heading: 'login' }),
                 __WEBPACK_IMPORTED_MODULE_0_react___default.a.createElement(
-                    __WEBPACK_IMPORTED_MODULE_1_semantic_ui_react__["o" /* Segment */],
+                    __WEBPACK_IMPORTED_MODULE_1_semantic_ui_react__["p" /* Segment */],
                     { className: 'page-loader', style: { display: this.state.isLoading ? 'block' : 'none' } },
                     __WEBPACK_IMPORTED_MODULE_0_react___default.a.createElement(
                         __WEBPACK_IMPORTED_MODULE_1_semantic_ui_react__["c" /* Dimmer */],
                         { active: true, inverted: true },
                         __WEBPACK_IMPORTED_MODULE_0_react___default.a.createElement(
-                            __WEBPACK_IMPORTED_MODULE_1_semantic_ui_react__["j" /* Loader */],
+                            __WEBPACK_IMPORTED_MODULE_1_semantic_ui_react__["k" /* Loader */],
                             { size: 'large' },
                             'Authenticating...'
                         )
@@ -79196,10 +79196,10 @@ var Page = function (_React$Component) {
                             'Login to your account'
                         ),
                         this.state.responseError.isError && __WEBPACK_IMPORTED_MODULE_0_react___default.a.createElement(
-                            __WEBPACK_IMPORTED_MODULE_1_semantic_ui_react__["l" /* Message */],
+                            __WEBPACK_IMPORTED_MODULE_1_semantic_ui_react__["m" /* Message */],
                             { negative: true },
                             __WEBPACK_IMPORTED_MODULE_0_react___default.a.createElement(
-                                __WEBPACK_IMPORTED_MODULE_1_semantic_ui_react__["l" /* Message */].Content,
+                                __WEBPACK_IMPORTED_MODULE_1_semantic_ui_react__["m" /* Message */].Content,
                                 null,
                                 this.state.responseError.text
                             )
@@ -79208,7 +79208,7 @@ var Page = function (_React$Component) {
                             __WEBPACK_IMPORTED_MODULE_1_semantic_ui_react__["e" /* Form */],
                             { size: 'large' },
                             __WEBPACK_IMPORTED_MODULE_0_react___default.a.createElement(
-                                __WEBPACK_IMPORTED_MODULE_1_semantic_ui_react__["o" /* Segment */],
+                                __WEBPACK_IMPORTED_MODULE_1_semantic_ui_react__["p" /* Segment */],
                                 { stacked: true },
                                 __WEBPACK_IMPORTED_MODULE_0_react___default.a.createElement(__WEBPACK_IMPORTED_MODULE_1_semantic_ui_react__["e" /* Form */].Input, {
                                     fluid: true,
@@ -79247,7 +79247,7 @@ var Page = function (_React$Component) {
                             )
                         ),
                         __WEBPACK_IMPORTED_MODULE_0_react___default.a.createElement(
-                            __WEBPACK_IMPORTED_MODULE_1_semantic_ui_react__["l" /* Message */],
+                            __WEBPACK_IMPORTED_MODULE_1_semantic_ui_react__["m" /* Message */],
                             null,
                             'Please login to access document.'
                         )
@@ -79433,13 +79433,13 @@ var Page = function (_React$Component) {
                 null,
                 __WEBPACK_IMPORTED_MODULE_0_react___default.a.createElement(__WEBPACK_IMPORTED_MODULE_6__common_pageHeader__["a" /* default */], { heading: 'Register' }),
                 __WEBPACK_IMPORTED_MODULE_0_react___default.a.createElement(
-                    __WEBPACK_IMPORTED_MODULE_1_semantic_ui_react__["o" /* Segment */],
+                    __WEBPACK_IMPORTED_MODULE_1_semantic_ui_react__["p" /* Segment */],
                     { className: 'page-loader', style: { display: this.state.isLoading ? 'block' : 'none' } },
                     __WEBPACK_IMPORTED_MODULE_0_react___default.a.createElement(
                         __WEBPACK_IMPORTED_MODULE_1_semantic_ui_react__["c" /* Dimmer */],
                         { active: true, inverted: true },
                         __WEBPACK_IMPORTED_MODULE_0_react___default.a.createElement(
-                            __WEBPACK_IMPORTED_MODULE_1_semantic_ui_react__["j" /* Loader */],
+                            __WEBPACK_IMPORTED_MODULE_1_semantic_ui_react__["k" /* Loader */],
                             { size: 'large' },
                             'Registering...'
                         )
@@ -79461,19 +79461,19 @@ var Page = function (_React$Component) {
                             'Register for new account'
                         ),
                         this.state.responseError.isError && __WEBPACK_IMPORTED_MODULE_0_react___default.a.createElement(
-                            __WEBPACK_IMPORTED_MODULE_1_semantic_ui_react__["l" /* Message */],
+                            __WEBPACK_IMPORTED_MODULE_1_semantic_ui_react__["m" /* Message */],
                             { negative: true },
                             __WEBPACK_IMPORTED_MODULE_0_react___default.a.createElement(
-                                __WEBPACK_IMPORTED_MODULE_1_semantic_ui_react__["l" /* Message */].Content,
+                                __WEBPACK_IMPORTED_MODULE_1_semantic_ui_react__["m" /* Message */].Content,
                                 null,
                                 this.state.responseError.text
                             )
                         ),
                         this.state.isSuccess && __WEBPACK_IMPORTED_MODULE_0_react___default.a.createElement(
-                            __WEBPACK_IMPORTED_MODULE_1_semantic_ui_react__["l" /* Message */],
+                            __WEBPACK_IMPORTED_MODULE_1_semantic_ui_react__["m" /* Message */],
                             { positive: true },
                             __WEBPACK_IMPORTED_MODULE_0_react___default.a.createElement(
-                                __WEBPACK_IMPORTED_MODULE_1_semantic_ui_react__["l" /* Message */].Content,
+                                __WEBPACK_IMPORTED_MODULE_1_semantic_ui_react__["m" /* Message */].Content,
                                 null,
                                 'Registered Successfully ! ',
                                 __WEBPACK_IMPORTED_MODULE_0_react___default.a.createElement(
@@ -79488,7 +79488,7 @@ var Page = function (_React$Component) {
                             __WEBPACK_IMPORTED_MODULE_1_semantic_ui_react__["e" /* Form */],
                             { size: 'large' },
                             __WEBPACK_IMPORTED_MODULE_0_react___default.a.createElement(
-                                __WEBPACK_IMPORTED_MODULE_1_semantic_ui_react__["o" /* Segment */],
+                                __WEBPACK_IMPORTED_MODULE_1_semantic_ui_react__["p" /* Segment */],
                                 { stacked: true },
                                 __WEBPACK_IMPORTED_MODULE_0_react___default.a.createElement(__WEBPACK_IMPORTED_MODULE_1_semantic_ui_react__["e" /* Form */].Input, {
                                     fluid: true,
@@ -79552,7 +79552,7 @@ var Page = function (_React$Component) {
                             )
                         ),
                         __WEBPACK_IMPORTED_MODULE_0_react___default.a.createElement(
-                            __WEBPACK_IMPORTED_MODULE_1_semantic_ui_react__["l" /* Message */],
+                            __WEBPACK_IMPORTED_MODULE_1_semantic_ui_react__["m" /* Message */],
                             null,
                             'Already register ? ',
                             __WEBPACK_IMPORTED_MODULE_0_react___default.a.createElement(
@@ -79743,13 +79743,13 @@ var Page = function (_React$Component) {
                 null,
                 __WEBPACK_IMPORTED_MODULE_0_react___default.a.createElement(__WEBPACK_IMPORTED_MODULE_6__common_pageHeader__["a" /* default */], { heading: 'login' }),
                 __WEBPACK_IMPORTED_MODULE_0_react___default.a.createElement(
-                    __WEBPACK_IMPORTED_MODULE_1_semantic_ui_react__["o" /* Segment */],
+                    __WEBPACK_IMPORTED_MODULE_1_semantic_ui_react__["p" /* Segment */],
                     { className: 'page-loader', style: { display: this.state.isLoading ? 'block' : 'none' } },
                     __WEBPACK_IMPORTED_MODULE_0_react___default.a.createElement(
                         __WEBPACK_IMPORTED_MODULE_1_semantic_ui_react__["c" /* Dimmer */],
                         { active: true, inverted: true },
                         __WEBPACK_IMPORTED_MODULE_0_react___default.a.createElement(
-                            __WEBPACK_IMPORTED_MODULE_1_semantic_ui_react__["j" /* Loader */],
+                            __WEBPACK_IMPORTED_MODULE_1_semantic_ui_react__["k" /* Loader */],
                             { size: 'large' },
                             'Resetting Password...'
                         )
@@ -79771,19 +79771,19 @@ var Page = function (_React$Component) {
                             'Reset your password'
                         ),
                         this.state.responseError.isError && __WEBPACK_IMPORTED_MODULE_0_react___default.a.createElement(
-                            __WEBPACK_IMPORTED_MODULE_1_semantic_ui_react__["l" /* Message */],
+                            __WEBPACK_IMPORTED_MODULE_1_semantic_ui_react__["m" /* Message */],
                             { negative: true },
                             __WEBPACK_IMPORTED_MODULE_0_react___default.a.createElement(
-                                __WEBPACK_IMPORTED_MODULE_1_semantic_ui_react__["l" /* Message */].Content,
+                                __WEBPACK_IMPORTED_MODULE_1_semantic_ui_react__["m" /* Message */].Content,
                                 null,
                                 this.state.responseError.text
                             )
                         ),
                         this.state.isSuccess && __WEBPACK_IMPORTED_MODULE_0_react___default.a.createElement(
-                            __WEBPACK_IMPORTED_MODULE_1_semantic_ui_react__["l" /* Message */],
+                            __WEBPACK_IMPORTED_MODULE_1_semantic_ui_react__["m" /* Message */],
                             { positive: true },
                             __WEBPACK_IMPORTED_MODULE_0_react___default.a.createElement(
-                                __WEBPACK_IMPORTED_MODULE_1_semantic_ui_react__["l" /* Message */].Content,
+                                __WEBPACK_IMPORTED_MODULE_1_semantic_ui_react__["m" /* Message */].Content,
                                 null,
                                 'If the email you entered exists, a reset link has been sent !'
                             )
@@ -79792,7 +79792,7 @@ var Page = function (_React$Component) {
                             __WEBPACK_IMPORTED_MODULE_1_semantic_ui_react__["e" /* Form */],
                             { size: 'large' },
                             __WEBPACK_IMPORTED_MODULE_0_react___default.a.createElement(
-                                __WEBPACK_IMPORTED_MODULE_1_semantic_ui_react__["o" /* Segment */],
+                                __WEBPACK_IMPORTED_MODULE_1_semantic_ui_react__["p" /* Segment */],
                                 { stacked: true },
                                 __WEBPACK_IMPORTED_MODULE_0_react___default.a.createElement(__WEBPACK_IMPORTED_MODULE_1_semantic_ui_react__["e" /* Form */].Input, {
                                     fluid: true,
@@ -79816,7 +79816,7 @@ var Page = function (_React$Component) {
                             )
                         ),
                         __WEBPACK_IMPORTED_MODULE_0_react___default.a.createElement(
-                            __WEBPACK_IMPORTED_MODULE_1_semantic_ui_react__["l" /* Message */],
+                            __WEBPACK_IMPORTED_MODULE_1_semantic_ui_react__["m" /* Message */],
                             null,
                             'New to us? ',
                             __WEBPACK_IMPORTED_MODULE_0_react___default.a.createElement(
@@ -80007,13 +80007,13 @@ var Page = function (_React$Component) {
                 null,
                 __WEBPACK_IMPORTED_MODULE_0_react___default.a.createElement(__WEBPACK_IMPORTED_MODULE_6__common_pageHeader__["a" /* default */], { heading: 'Register' }),
                 __WEBPACK_IMPORTED_MODULE_0_react___default.a.createElement(
-                    __WEBPACK_IMPORTED_MODULE_1_semantic_ui_react__["o" /* Segment */],
+                    __WEBPACK_IMPORTED_MODULE_1_semantic_ui_react__["p" /* Segment */],
                     { className: 'page-loader', style: { display: this.state.isLoading ? 'block' : 'none' } },
                     __WEBPACK_IMPORTED_MODULE_0_react___default.a.createElement(
                         __WEBPACK_IMPORTED_MODULE_1_semantic_ui_react__["c" /* Dimmer */],
                         { active: true, inverted: true },
                         __WEBPACK_IMPORTED_MODULE_0_react___default.a.createElement(
-                            __WEBPACK_IMPORTED_MODULE_1_semantic_ui_react__["j" /* Loader */],
+                            __WEBPACK_IMPORTED_MODULE_1_semantic_ui_react__["k" /* Loader */],
                             { size: 'large' },
                             'Resetting Password...'
                         )
@@ -80035,19 +80035,19 @@ var Page = function (_React$Component) {
                             'Reset your password'
                         ),
                         this.state.responseError.isError && __WEBPACK_IMPORTED_MODULE_0_react___default.a.createElement(
-                            __WEBPACK_IMPORTED_MODULE_1_semantic_ui_react__["l" /* Message */],
+                            __WEBPACK_IMPORTED_MODULE_1_semantic_ui_react__["m" /* Message */],
                             { negative: true },
                             __WEBPACK_IMPORTED_MODULE_0_react___default.a.createElement(
-                                __WEBPACK_IMPORTED_MODULE_1_semantic_ui_react__["l" /* Message */].Content,
+                                __WEBPACK_IMPORTED_MODULE_1_semantic_ui_react__["m" /* Message */].Content,
                                 null,
                                 this.state.responseError.text
                             )
                         ),
                         this.state.isSuccess && __WEBPACK_IMPORTED_MODULE_0_react___default.a.createElement(
-                            __WEBPACK_IMPORTED_MODULE_1_semantic_ui_react__["l" /* Message */],
+                            __WEBPACK_IMPORTED_MODULE_1_semantic_ui_react__["m" /* Message */],
                             { positive: true },
                             __WEBPACK_IMPORTED_MODULE_0_react___default.a.createElement(
-                                __WEBPACK_IMPORTED_MODULE_1_semantic_ui_react__["l" /* Message */].Content,
+                                __WEBPACK_IMPORTED_MODULE_1_semantic_ui_react__["m" /* Message */].Content,
                                 null,
                                 'Reset Successfully ! ',
                                 __WEBPACK_IMPORTED_MODULE_0_react___default.a.createElement(
@@ -80062,7 +80062,7 @@ var Page = function (_React$Component) {
                             __WEBPACK_IMPORTED_MODULE_1_semantic_ui_react__["e" /* Form */],
                             { size: 'large' },
                             __WEBPACK_IMPORTED_MODULE_0_react___default.a.createElement(
-                                __WEBPACK_IMPORTED_MODULE_1_semantic_ui_react__["o" /* Segment */],
+                                __WEBPACK_IMPORTED_MODULE_1_semantic_ui_react__["p" /* Segment */],
                                 { stacked: true },
                                 __WEBPACK_IMPORTED_MODULE_0_react___default.a.createElement(__WEBPACK_IMPORTED_MODULE_1_semantic_ui_react__["e" /* Form */].Input, {
                                     fluid: true,
@@ -80277,11 +80277,32 @@ var Page = function (_React$Component) {
 											accessor: "created_at",
 											filterable: true
 										}, {
+											Header: "Status",
+											accessor: "status",
+											filterable: false,
+											sortable: false,
+											Cell: function Cell(_ref) {
+												var value = _ref.value;
+												return __WEBPACK_IMPORTED_MODULE_0_react___default.a.createElement(
+													'span',
+													null,
+													value == 'unread' ? __WEBPACK_IMPORTED_MODULE_0_react___default.a.createElement(
+														__WEBPACK_IMPORTED_MODULE_1_semantic_ui_react__["i" /* Label */],
+														{ size: 'mini', color: 'red' },
+														'Unread'
+													) : __WEBPACK_IMPORTED_MODULE_0_react___default.a.createElement(
+														__WEBPACK_IMPORTED_MODULE_1_semantic_ui_react__["i" /* Label */],
+														{ size: 'mini', color: 'green' },
+														'Read'
+													)
+												);
+											}
+										}, {
 											Header: "Action",
 											sortable: false,
 											accessor: "id",
-											Cell: function Cell(_ref) {
-												var value = _ref.value;
+											Cell: function Cell(_ref2) {
+												var value = _ref2.value;
 												return __WEBPACK_IMPORTED_MODULE_0_react___default.a.createElement(
 													'span',
 													null,
@@ -80309,15 +80330,15 @@ var Page = function (_React$Component) {
 										style: { marginTop: '2em' }
 									}),
 									__WEBPACK_IMPORTED_MODULE_0_react___default.a.createElement(
-										__WEBPACK_IMPORTED_MODULE_1_semantic_ui_react__["m" /* Modal */],
+										__WEBPACK_IMPORTED_MODULE_1_semantic_ui_react__["n" /* Modal */],
 										{ size: 'mini', open: open, onClose: this.close },
 										__WEBPACK_IMPORTED_MODULE_0_react___default.a.createElement(
-											__WEBPACK_IMPORTED_MODULE_1_semantic_ui_react__["m" /* Modal */].Header,
+											__WEBPACK_IMPORTED_MODULE_1_semantic_ui_react__["n" /* Modal */].Header,
 											null,
 											'Delete Your Account'
 										),
 										__WEBPACK_IMPORTED_MODULE_0_react___default.a.createElement(
-											__WEBPACK_IMPORTED_MODULE_1_semantic_ui_react__["m" /* Modal */].Content,
+											__WEBPACK_IMPORTED_MODULE_1_semantic_ui_react__["n" /* Modal */].Content,
 											null,
 											__WEBPACK_IMPORTED_MODULE_0_react___default.a.createElement(
 												'p',
@@ -80326,7 +80347,7 @@ var Page = function (_React$Component) {
 											)
 										),
 										__WEBPACK_IMPORTED_MODULE_0_react___default.a.createElement(
-											__WEBPACK_IMPORTED_MODULE_1_semantic_ui_react__["m" /* Modal */].Actions,
+											__WEBPACK_IMPORTED_MODULE_1_semantic_ui_react__["n" /* Modal */].Actions,
 											null,
 											__WEBPACK_IMPORTED_MODULE_0_react___default.a.createElement(
 												__WEBPACK_IMPORTED_MODULE_1_semantic_ui_react__["a" /* Button */],
@@ -83641,10 +83662,10 @@ var Page = function (_React$Component) {
 						var file_url = __WEBPACK_IMPORTED_MODULE_7__wcst___default.a.server_url + 'storage/' + file.file_name;
 					}
 					document_file_html.push(__WEBPACK_IMPORTED_MODULE_0_react___default.a.createElement(
-						__WEBPACK_IMPORTED_MODULE_1_semantic_ui_react__["i" /* List */].Item,
+						__WEBPACK_IMPORTED_MODULE_1_semantic_ui_react__["j" /* List */].Item,
 						{ key: file.id },
 						__WEBPACK_IMPORTED_MODULE_0_react___default.a.createElement(
-							__WEBPACK_IMPORTED_MODULE_1_semantic_ui_react__["i" /* List */].Content,
+							__WEBPACK_IMPORTED_MODULE_1_semantic_ui_react__["j" /* List */].Content,
 							{ floated: 'right' },
 							__WEBPACK_IMPORTED_MODULE_0_react___default.a.createElement(
 								__WEBPACK_IMPORTED_MODULE_1_semantic_ui_react__["a" /* Button */],
@@ -83654,7 +83675,7 @@ var Page = function (_React$Component) {
 						),
 						__WEBPACK_IMPORTED_MODULE_0_react___default.a.createElement(__WEBPACK_IMPORTED_MODULE_1_semantic_ui_react__["h" /* Image */], { size: 'mini', src: file_url }),
 						__WEBPACK_IMPORTED_MODULE_0_react___default.a.createElement(
-							__WEBPACK_IMPORTED_MODULE_1_semantic_ui_react__["i" /* List */].Content,
+							__WEBPACK_IMPORTED_MODULE_1_semantic_ui_react__["j" /* List */].Content,
 							null,
 							file.ori_name
 						)
@@ -83687,23 +83708,23 @@ var Page = function (_React$Component) {
 										'Upload your document here.'
 									),
 									__WEBPACK_IMPORTED_MODULE_0_react___default.a.createElement(
-										__WEBPACK_IMPORTED_MODULE_1_semantic_ui_react__["o" /* Segment */],
+										__WEBPACK_IMPORTED_MODULE_1_semantic_ui_react__["p" /* Segment */],
 										{ className: 'page-loader', style: { display: this.state.isLoading ? 'block' : 'none' } },
 										__WEBPACK_IMPORTED_MODULE_0_react___default.a.createElement(
 											__WEBPACK_IMPORTED_MODULE_1_semantic_ui_react__["c" /* Dimmer */],
 											{ active: true, inverted: true },
 											__WEBPACK_IMPORTED_MODULE_0_react___default.a.createElement(
-												__WEBPACK_IMPORTED_MODULE_1_semantic_ui_react__["j" /* Loader */],
+												__WEBPACK_IMPORTED_MODULE_1_semantic_ui_react__["k" /* Loader */],
 												{ size: 'large' },
 												'Loading...'
 											)
 										)
 									),
 									this.state.responseError.isError && __WEBPACK_IMPORTED_MODULE_0_react___default.a.createElement(
-										__WEBPACK_IMPORTED_MODULE_1_semantic_ui_react__["l" /* Message */],
+										__WEBPACK_IMPORTED_MODULE_1_semantic_ui_react__["m" /* Message */],
 										{ negative: true },
 										__WEBPACK_IMPORTED_MODULE_0_react___default.a.createElement(
-											__WEBPACK_IMPORTED_MODULE_1_semantic_ui_react__["l" /* Message */].Content,
+											__WEBPACK_IMPORTED_MODULE_1_semantic_ui_react__["m" /* Message */].Content,
 											null,
 											this.state.responseError.text
 										)
@@ -83786,7 +83807,7 @@ var Page = function (_React$Component) {
 											'File is required.'
 										),
 										this.state.files && __WEBPACK_IMPORTED_MODULE_0_react___default.a.createElement(
-											__WEBPACK_IMPORTED_MODULE_1_semantic_ui_react__["i" /* List */],
+											__WEBPACK_IMPORTED_MODULE_1_semantic_ui_react__["j" /* List */],
 											{ celled: true },
 											document_file_html
 										),
@@ -83872,7 +83893,7 @@ var Page = function (_React$Component) {
                 'div',
                 null,
                 __WEBPACK_IMPORTED_MODULE_0_react___default.a.createElement(
-                    __WEBPACK_IMPORTED_MODULE_1_semantic_ui_react__["o" /* Segment */],
+                    __WEBPACK_IMPORTED_MODULE_1_semantic_ui_react__["p" /* Segment */],
                     {
                         inverted: true,
                         textAlign: 'center',
@@ -83883,7 +83904,7 @@ var Page = function (_React$Component) {
                         __WEBPACK_IMPORTED_MODULE_1_semantic_ui_react__["b" /* Container */],
                         { text: true },
                         __WEBPACK_IMPORTED_MODULE_0_react___default.a.createElement(
-                            __WEBPACK_IMPORTED_MODULE_1_semantic_ui_react__["n" /* Responsive */],
+                            __WEBPACK_IMPORTED_MODULE_1_semantic_ui_react__["o" /* Responsive */],
                             { minWidth: 769 },
                             __WEBPACK_IMPORTED_MODULE_0_react___default.a.createElement(__WEBPACK_IMPORTED_MODULE_1_semantic_ui_react__["g" /* Header */], {
                                 as: 'h2',
@@ -84034,22 +84055,22 @@ var Page = function (_React$Component) {
                 'div',
                 null,
                 __WEBPACK_IMPORTED_MODULE_0_react___default.a.createElement(
-                    __WEBPACK_IMPORTED_MODULE_3_semantic_ui_react__["n" /* Responsive */],
-                    { as: __WEBPACK_IMPORTED_MODULE_3_semantic_ui_react__["o" /* Segment */], inverted: true, maxWidth: 768, className: 'mobile-navbar' },
+                    __WEBPACK_IMPORTED_MODULE_3_semantic_ui_react__["o" /* Responsive */],
+                    { as: __WEBPACK_IMPORTED_MODULE_3_semantic_ui_react__["p" /* Segment */], inverted: true, maxWidth: 768, className: 'mobile-navbar' },
                     __WEBPACK_IMPORTED_MODULE_0_react___default.a.createElement(
-                        __WEBPACK_IMPORTED_MODULE_3_semantic_ui_react__["k" /* Menu */],
+                        __WEBPACK_IMPORTED_MODULE_3_semantic_ui_react__["l" /* Menu */],
                         { size: 'large', inverted: true, secondary: true },
                         __WEBPACK_IMPORTED_MODULE_0_react___default.a.createElement(
-                            __WEBPACK_IMPORTED_MODULE_3_semantic_ui_react__["k" /* Menu */].Item,
+                            __WEBPACK_IMPORTED_MODULE_3_semantic_ui_react__["l" /* Menu */].Item,
                             { as: __WEBPACK_IMPORTED_MODULE_1_react_router_dom__["b" /* Link */], to: '/', className: 'logo', replace: true },
                             __WEBPACK_IMPORTED_MODULE_0_react___default.a.createElement('img', {
                                 src: __webpack_require__(514), alt: 'infoTiq' })
                         ),
                         __WEBPACK_IMPORTED_MODULE_0_react___default.a.createElement(
-                            __WEBPACK_IMPORTED_MODULE_3_semantic_ui_react__["k" /* Menu */].Menu,
+                            __WEBPACK_IMPORTED_MODULE_3_semantic_ui_react__["l" /* Menu */].Menu,
                             { position: 'right' },
                             __WEBPACK_IMPORTED_MODULE_0_react___default.a.createElement(
-                                __WEBPACK_IMPORTED_MODULE_3_semantic_ui_react__["k" /* Menu */].Item,
+                                __WEBPACK_IMPORTED_MODULE_3_semantic_ui_react__["l" /* Menu */].Item,
                                 null,
                                 __WEBPACK_IMPORTED_MODULE_0_react___default.a.createElement(
                                     __WEBPACK_IMPORTED_MODULE_3_semantic_ui_react__["d" /* Dropdown */],
@@ -84070,28 +84091,28 @@ var Page = function (_React$Component) {
                     )
                 ),
                 __WEBPACK_IMPORTED_MODULE_0_react___default.a.createElement(
-                    __WEBPACK_IMPORTED_MODULE_3_semantic_ui_react__["n" /* Responsive */],
-                    { as: __WEBPACK_IMPORTED_MODULE_3_semantic_ui_react__["o" /* Segment */], inverted: true, style: { marginBottom: '0', borderRadius: '0', padding: '1em 0em' },
+                    __WEBPACK_IMPORTED_MODULE_3_semantic_ui_react__["o" /* Responsive */],
+                    { as: __WEBPACK_IMPORTED_MODULE_3_semantic_ui_react__["p" /* Segment */], inverted: true, style: { marginBottom: '0', borderRadius: '0', padding: '1em 0em' },
                         className: 'navbar', minWidth: 769 },
                     __WEBPACK_IMPORTED_MODULE_0_react___default.a.createElement(
-                        __WEBPACK_IMPORTED_MODULE_3_semantic_ui_react__["k" /* Menu */],
+                        __WEBPACK_IMPORTED_MODULE_3_semantic_ui_react__["l" /* Menu */],
                         { inverted: true, pointing: true, secondary: true, size: 'large' },
                         __WEBPACK_IMPORTED_MODULE_0_react___default.a.createElement(
                             __WEBPACK_IMPORTED_MODULE_3_semantic_ui_react__["b" /* Container */],
                             null,
                             __WEBPACK_IMPORTED_MODULE_0_react___default.a.createElement(
-                                __WEBPACK_IMPORTED_MODULE_3_semantic_ui_react__["k" /* Menu */].Item,
+                                __WEBPACK_IMPORTED_MODULE_3_semantic_ui_react__["l" /* Menu */].Item,
                                 { as: __WEBPACK_IMPORTED_MODULE_1_react_router_dom__["b" /* Link */], to: '/', className: 'logo', replace: true },
                                 __WEBPACK_IMPORTED_MODULE_0_react___default.a.createElement('img', {
                                     src: __webpack_require__(514), alt: 'infoTiq' })
                             ),
                             __WEBPACK_IMPORTED_MODULE_0_react___default.a.createElement(
-                                __WEBPACK_IMPORTED_MODULE_3_semantic_ui_react__["k" /* Menu */].Item,
+                                __WEBPACK_IMPORTED_MODULE_3_semantic_ui_react__["l" /* Menu */].Item,
                                 { as: __WEBPACK_IMPORTED_MODULE_1_react_router_dom__["c" /* NavLink */], to: '/dashboard' },
                                 'Dashboard'
                             ),
                             __WEBPACK_IMPORTED_MODULE_0_react___default.a.createElement(
-                                __WEBPACK_IMPORTED_MODULE_3_semantic_ui_react__["k" /* Menu */].Menu,
+                                __WEBPACK_IMPORTED_MODULE_3_semantic_ui_react__["l" /* Menu */].Menu,
                                 { position: 'right' },
                                 this.props.isAuthenticated ? __WEBPACK_IMPORTED_MODULE_0_react___default.a.createElement(
                                     __WEBPACK_IMPORTED_MODULE_3_semantic_ui_react__["d" /* Dropdown */],

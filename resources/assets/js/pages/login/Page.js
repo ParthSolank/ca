@@ -100,7 +100,7 @@ class Page extends React.Component {
 
         if (isAuthenticated) {
             return (
-                <Redirect to={from}/>
+                <Redirect to='/dashboard'/>
             )
         }
         const {errors} = this.state;
