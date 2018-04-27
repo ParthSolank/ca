@@ -22,4 +22,8 @@ class Chat extends Model
 	{
         return $this->belongsTo('App\User');
     }
+	public function document() 
+	{
+        return $this->belongsTo('App\Document');
+    }
 }

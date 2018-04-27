@@ -1,6 +1,3 @@
-/**
- * Created by Sumit-Yadav on 06-10-2017.
- */
 import React from 'react'
 import {NavLink, Link} from 'react-router-dom'
 import PropTypes from 'prop-types'
@@ -12,9 +9,12 @@ import {
     Image,
     Menu,
     Responsive,
-    Segment
+    Segment,
+	Icon,
+	Label
 } from 'semantic-ui-react';
 import * as actions from '../../store/actions'
+import * as ChatService from '../../services/chatService'
 
 
 class Page extends React.Component {
@@ -26,8 +26,20 @@ class Page extends React.Component {
     handleLogout() {
         event.preventDefault();
         this.props.dispatch(actions.authLogout());
+		clearInterval(this.chat);
     }
-
+	
+	componentDidMount() {
+		if(this.props.isAuthenticated){
+			this.chat = setInterval(() => {
+				  this.props.dispatch(ChatService.chatCount())
+		   }, 5000);
+		}
+	}
+	
+	componentWillUnmount() {
+		clearInterval(this.chat);
+	}
 
     render() {
         this.avatar = (
@@ -72,7 +84,16 @@ class Page extends React.Component {
                             <Menu.Item as={NavLink} to="/dashboard">Dashboard</Menu.Item>
                             <Menu.Menu position='right'>
                                 {this.props.isAuthenticated
-                                    ? <Dropdown trigger={this.avatar} pointing='top right' className='user-dropdown'>
+                                    ? 
+									<div>
+									{this.props.chatCount > 0 && <Button as='div' labelPosition='right'>
+									  <Button as={Link} to='/message' color='red'>
+										<Icon name='envelope' />
+										Message
+									  </Button>
+									  <Label as={Link} to='/message' basic color='red' pointing='left'>{this.props.chatCount}</Label>
+									</Button>}
+									<Dropdown trigger={this.avatar} pointing='top right' className='user-dropdown'>
                                         <Dropdown.Menu className='bounceIn animated'>
                                             <Dropdown.Item
                                                 text={"Signed in as " + this.props.userName}
@@ -81,6 +102,7 @@ class Page extends React.Component {
                                                            key='logout'/>
                                         </Dropdown.Menu>
                                     </Dropdown>
+									</div>
                                     : <Button.Group>
                                         <Button as={Link} to="/login" replace positive compact
                                                 style={{lineHeight: '2em'}}>Login</Button>

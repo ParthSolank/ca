@@ -19,6 +19,10 @@ Route::group(['prefix' => 'admin'], function () {
 	Route::resource('user','Pages\UserController');
 	Route::get('/document/getdata', 'Pages\DocumentController@getData')->name('document.data');
 	Route::resource('document','Pages\DocumentController');
+	Route::get('/chat', 'Pages\ChatController@index')->name('chat.index');
 	Route::post('/chat/{document}', 'Pages\ChatController@store')->name('chat.store');
 	Route::get('/chat/{document}', 'Pages\ChatController@getData')->name('chat.data');
+	Route::delete('/chat/{document}', 'Pages\ChatController@destroy')->name('chat.destroy');
+	Route::get('/message/getdata', 'Pages\ChatController@getMessageData')->name('message.data');
+	Route::get("/chat/count/data",'Pages\ChatController@chatCount')->name('chat.count');
 });

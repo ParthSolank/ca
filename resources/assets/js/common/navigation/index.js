@@ -8,6 +8,7 @@ const mapStateToProps = state => {
     return {
         isAuthenticated : state.Auth.isAuthenticated,
         userName : state.Auth.user.name,
+        chatCount : state.Chat.chat_count,
     }
 };
 

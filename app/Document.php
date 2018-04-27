@@ -29,6 +29,11 @@ class Document extends Model
         return $this->hasMany('App\DocumentFiles');
     }
 	
+	public function chats() 
+	{
+        return $this->hasMany('App\Chat');
+    }
+	
 	public function user() 
 	{
         return $this->belongsTo('App\User');

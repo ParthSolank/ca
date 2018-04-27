@@ -19,3 +19,10 @@ export function authCheck(){
         type:ActionTypes.AUTH_CHECK
     }
 }
+
+export function chatCount(payload){
+    return {
+        type:ActionTypes.CHAT_COUNT,
+		payload
+    }
+}

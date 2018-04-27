@@ -70,39 +70,14 @@
             </div>
 			{!! Form::open(array('method'=>'POST', 'id' => 'form-chat')) !!}
 				<div class="box-body">
-					<div class="direct-chat-messages">
-                
-                <div class="direct-chat-msg">
-                  <div class="direct-chat-info clearfix">
-                    <span class="direct-chat-name pull-left">Alexander Pierce</span>
-                    <span class="direct-chat-timestamp pull-right">23 Jan 2:00 pm</span>
-                  </div>
-                 
-                  <img class="direct-chat-img" src="{{ url('/dist/img/user-chat.png') }}" alt="User Image">
-                  <div class="direct-chat-text">
-                    Is this template really for free? That's unbelievable!
-                  </div>
-                 
-                </div>
-                
-                <div class="direct-chat-msg right">
-                  <div class="direct-chat-info clearfix">
-                    <span class="direct-chat-name pull-right">Sarah Bullock</span>
-                    <span class="direct-chat-timestamp pull-left">23 Jan 2:05 pm</span>
-                  </div>
-                 
-                  <img class="direct-chat-img" src="{{ url('/dist/img/admin-chat.png') }}" alt="Message User Image">
-                  <div class="direct-chat-text">
-                    You better believe it!
-                  </div>
-                </div>
-              </div>
+					<div class="direct-chat-messages"></div>
 				</div>
 				<div class="box-footer">
 					<div class="form-group">
 						{!! Form::textarea('message', null, array('placeholder' => 'Message','class' => 'form-control', 'required' => 'required', 'rows' => 3, 'id' => 'message')) !!}
 					</div>
 					<button type="submit" class="btn btn-primary" id="button-submit"><i class="fa fa-envelope-o"></i> Send</button>
+					<button type="button" class="btn btn-danger pull-right" id="clear-chat"><i class="fa fa-trash"></i> Clear Chat</button>
 				</div>
 			{!! Form::close() !!}
             </div>
@@ -135,7 +110,6 @@ $(function() {
 				btn.button('loading');
 			},
 			success: function(json) {
-				$('.error-form-input').remove();
 				btn.button('reset');
 				if(json.errors){
 					for (var input in json.errors) {
@@ -149,18 +123,66 @@ $(function() {
 		});
 	});
 	
+	$('#clear-chat').on('click', function() {
+		btn = $('#clear-chat');
+		$.ajax({
+			url: "{{ route('chat.destroy', ['document' => $document->id]) }}",
+			type: 'DELETE',
+			dataType: 'json',
+			beforeSend: function() {
+				btn.button('loading');
+			},
+			success: function(json) {
+				btn.button('reset');
+			}
+		});
+	});
+	
+	var oldscrollHeight = $(".direct-chat-messages")[0].scrollHeight;
+	
 	function chat(){
 		$.ajax({
 			url: "{{ route('chat.store', ['document' => $document->id]) }}",
 			type: 'GET',
 			dataType: 'json',
 			success: function(json) {
-				if(json.success){
+				if(json.success && json.data){
+					var data = json.data;
+					var html = '';
+					for (var key in data) {
+						if(data[key]['user_id'] == '{{ Auth::user()->id }}'){
+							html += '<div class="direct-chat-msg right">';
+						} else {
+							html += '<div class="direct-chat-msg">';
+						}
+						html += '<div class="direct-chat-info clearfix">';
+						if(data[key]['user_id'] == '{{ Auth::user()->id }}'){
+							html += '<span class="direct-chat-name pull-right">' + data[key]['user']['name'] + '</span>';
+							html += '<span class="direct-chat-timestamp pull-left">' + data[key]['created_at'] + '</span>';
+						} else {
+							html += '<span class="direct-chat-name pull-left">' + data[key]['user']['name'] + '</span>';
+							html += '<span class="direct-chat-timestamp pull-right">' + data[key]['created_at'] + '</span>';
+						}
+						html += '</div>';
+						if(data[key]['user_id'] == '{{ Auth::user()->id }}'){
+							html += '<img class="direct-chat-img" src="{{ url('/dist/img/admin-chat.png') }}">';
+						} else {
+							html += '<img class="direct-chat-img" src="{{ url('/dist/img/user-chat.png') }}">';
+						}
+						html += '<div class="direct-chat-text">' + data[key]['message'] + '</div>';
+						html += '</div>';
+					}
+					$('.direct-chat-messages').html(html);
 					
+					var newscrollHeight = $(".direct-chat-messages")[0].scrollHeight;
+					
+					if(newscrollHeight > oldscrollHeight){
+						$(".direct-chat-messages").scrollTop($(".direct-chat-messages")[0].scrollHeight);
+					}
 				}
 			},
 			complete: function() {
-				setTimeout(chat, 5000);
+				setTimeout(chat, 2000);
 			}
 		});
 	}

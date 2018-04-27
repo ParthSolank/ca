@@ -33,5 +33,26 @@
 <script src="{{ asset('/bower_components/bootstrap/dist/js/bootstrap.min.js') }}"></script>
 <script src="{{ asset('/dist/js/adminlte.min.js') }}"></script>
 @yield('scripts')
+
+<script type="text/javascript">
+function chat_count(){
+	$.ajax({
+		url: "{{ route('chat.count') }}",
+		type: 'GET',
+		dataType: 'json',
+		success: function(json) {
+			if(json.success && json.data){
+				data = json.data;
+				$('.unread_doc').text(data.unread_doc);
+				$('.unread_chat').text(data.unread_chat);
+			}
+		},
+		complete: function() {
+			setTimeout(chat_count, 5000);
+		}
+	});
+}	
+chat_count();
+</script>
 </body>
 </html>

@@ -32,7 +32,7 @@ export function store(fields) {
 export function data(page_size, page, sorted, filtered) {
     return dispatch => (
         new Promise((resolve, reject) => {
-            Http.get('api/document?page_size=' + page_size + '&page=' + (page + 1) + '&sorted=' + JSON.stringify(sorted) + '&filtered=' + JSON.stringify(filtered))
+            Http.get('../api/document?page_size=' + page_size + '&page=' + (page + 1) + '&sorted=' + JSON.stringify(sorted) + '&filtered=' + JSON.stringify(filtered))
                 .then(res => {
                     return resolve(res.data);
                 })

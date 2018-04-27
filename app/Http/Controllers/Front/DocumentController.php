@@ -23,7 +23,7 @@ class DocumentController extends Controller {
 		$sorted = json_decode($request->query('sorted'));
 		$filtered = json_decode($request->query('filtered'));
 		
-		$query = Document::where('user_id', $user->id);
+		$query = Document::where('user_id', $user->id)->orderBy('created_at', 'desc');
 		
 		if(!empty($filtered)){
 			foreach($filtered as $filter){
@@ -164,7 +164,7 @@ class DocumentController extends Controller {
 					DocumentFiles::find($file->id)->delete();
 				}
 			}
-			
+			$document->chats()->delete();
 			$document->delete();
 			
 			return response()->json([

@@ -7,6 +7,7 @@ import PageHeader from '../../common/pageHeader'
 import ReactTable from 'react-table'
 import 'react-table/react-table.css'
 import * as DocumentService from '../../services/documentService'
+import * as ChatService from '../../services/chatService'
 
 class Page extends React.Component {
     constructor(props) {
@@ -121,6 +122,7 @@ class Page extends React.Component {
 			  accessor: "id",
 			  Cell: ({value}) => (
 				<span>
+					<Button size='mini' as={Link} to={'/chat/'+ value} color="violet">View</Button>
 					<Button size='mini' as={Link} to={'/document/'+ value} positive>Edit</Button>
 					<Button size='mini' onClick={this.modalShow} value={value} negative>Delete</Button>
 				</span>

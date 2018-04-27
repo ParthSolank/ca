@@ -25,3 +25,10 @@ Route::group(['prefix'=> 'document'],function(){
 	Route::delete("/{id}",'Front\DocumentController@destroy');
 	Route::delete("/file/{document}/{file}",'Front\DocumentController@deleteFile');
 });
+
+Route::group(['prefix'=> 'chat'],function(){
+    Route::get("/{document}",'Front\ChatController@featchData');
+    Route::post("/{document}",'Front\ChatController@store');
+    Route::get("/count/data",'Front\ChatController@chatCount');
+	Route::get("/unread/message",'Front\ChatController@unreadMessage');
+});

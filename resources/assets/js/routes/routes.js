@@ -5,6 +5,8 @@ import ForgotPassword from '../pages/forgotPassword'
 import ResetPassword from '../pages/resetPassword'
 import Dashboard from '../pages/dashboard'
 import Document from '../pages/document'
+import Chat from '../pages/chat'
+import Message from '../pages/message'
 import NoMatch from '../pages/noMatch'
 
 const routes = [
@@ -32,11 +34,23 @@ const routes = [
         auth: true,
         component: Document
     },
+	{
+        path: '/chat/:id',
+        exact: true,
+        auth: true,
+        component: Chat
+    },
     {
         path: '/dashboard',
         exact: true,
         auth: true,
         component: Dashboard
+    },
+	{
+        path: '/message',
+        exact: true,
+        auth: true,
+        component: Message
     },
     {
         path: '',

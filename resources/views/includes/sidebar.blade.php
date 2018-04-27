@@ -26,10 +26,18 @@
         </li>
 		@can('see-only-admin')
 		<li class="{{ Request::is('admin/document') ? 'active' : '' }}">
-          <a href="{{ route('document.index') }}"><i class="fa fa-user"></i>
+          <a href="{{ route('document.index') }}"><i class="fa fa-file"></i>
 			<span>Documents</span>
             <span class="pull-right-container">
-              <small class="label pull-right bg-red">{{ $counts['unread_doc'] }}</small>
+              <small class="label pull-right bg-red unread_doc">0</small>
+            </span>
+          </a>
+        </li>
+		<li class="{{ Request::is('admin/chat') ? 'active' : '' }}">
+          <a href="{{ route('chat.index') }}"><i class="fa fa-envelope"></i>
+			<span>Message</span>
+            <span class="pull-right-container">
+              <small class="label pull-right bg-red unread_chat">0</small>
             </span>
           </a>
         </li>
