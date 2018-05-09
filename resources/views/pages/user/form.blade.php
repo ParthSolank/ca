@@ -38,6 +38,16 @@
 		{!! Form::label('name', 'Name') !!}
 		{!! Form::text('name', null, array('placeholder' => 'Name','class' => 'form-control', 'required' => 'required')) !!}
 	</div>
+	@can('see-only-admin')
+		<div class="form-group">
+			{!! Form::label('user_type', 'Type') !!}
+			{!! Form::select('user_type', ['client' => 'Client', 'user' => 'User'], null, ['class' => 'form-control', 'required' => 'required', 'placeholder' => 'Select Type', 'id' => 'user_type'])  !!}
+		</div>
+		<div class="form-group" id="clients" style="display: none;">
+			{!! Form::label('client_id', 'Client') !!}
+			{!! Form::select('client_id', $data['clients'], null, ['class' => 'form-control', 'placeholder' => 'Select Client', 'id' => 'client_id'])  !!}
+		</div>
+	@endcan
 	<div class="form-group">
 		{!! Form::label('email', 'Email') !!}
 		{!! Form::email('email', null, array('placeholder' => 'Email','class' => 'form-control', 'required' => 'required')) !!}
@@ -107,6 +117,17 @@ $(function() {
 			}
 		});
 	});
+	@can('see-only-admin')
+	$('#user_type').on('change', function(){
+		$('#clients').hide();
+		if($(this).val() == 'user'){
+			$('#clients').show();
+		}
+	});
+	@if($data['action'] == 'edit')
+		$('#user_type').trigger('change');
+	@endif
+	@endcan
 });
 </script>
 @endsection

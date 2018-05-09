@@ -44,6 +44,7 @@
 				@endif
 				@if ($message = Session::get('success'))
 					<div class="alert alert-success">
+						<button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
 						<p>{{ $message }}</p>
 					</div>
 				@endif
@@ -52,7 +53,13 @@
 					<tr>
 						<th>#</th>
 						<th>Name</th>
+						@can('see-only-admin')
+						<th>Client</th>
+						@endcan
 						<th>Email</th>
+						@can('see-only-admin')
+						<th>Type</th>
+						@endcan
 						<th>Status</th>
 						<th>Created Date</th>
 						<th>Action</th>
@@ -83,7 +90,9 @@ $(function() {
         columns: [
             {data: 'DT_Row_Index', name: 'id'},
             {data: 'name'},
+			@can('see-only-admin'){data: 'parent_client.name', name: 'parent_client.name', defaultContent: "-", orderable: false, searchable: false},@endcan
             {data: 'email', orderable: false},
+            @can('see-only-admin'){data: 'roles[0].name', name: 'roles.slug', orderable: false},@endcan
             {data: 'status', orderable: false, searchable: false},
             {data: 'created_at', orderable: false},
 			{data: 'action', orderable: false, searchable: false},

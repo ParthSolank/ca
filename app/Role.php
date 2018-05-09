@@ -9,6 +9,9 @@ class Role extends Model
     protected $fillable = [
         'name', 'slug', 'permissions',
     ];
+	protected $hidden = [
+        'permissions', 'created_at', 'updated_at'
+    ];
     protected $casts = [
         'permissions' => 'array',
     ];

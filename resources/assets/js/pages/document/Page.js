@@ -14,14 +14,14 @@ class Page extends React.Component {
         super(props);
 		
 		this.validator = new Validator({
-            name: 'required',
             document_type: 'required',
+            upload_type: 'required',
         });
 
         this.state = {
             fields: {
-                name: '',
                 document_type: '',
+                upload_type: '',
                 document_file: '',
             },
             responseError: {
@@ -51,7 +51,6 @@ class Page extends React.Component {
 		.then((response) => {
 				this.setState({
 					fields: {
-						name: response.data.name,
 						document_type: response.data.document_type,
 						document_file: '',
 					},
@@ -198,7 +197,7 @@ class Page extends React.Component {
 			if(ext == 'pdf'){
 				var file_url  = Wcst.server_url + 'dist/img/doc-icon.png';
 			} else {
-				var file_url  = Wcst.server_url + 'storage/' + file.file_name;
+				var file_url  = Wcst.server_url + 'uploads/' + file.file_name;
 			}
 			document_file_html.push(
 				<List.Item key={file.id}>
@@ -233,11 +232,6 @@ class Page extends React.Component {
                             </Message.Content>
                         </Message>}
                             <Form>
-								<Form.Input fluid label='Document Name' name='name' placeholder='Document Name' value={this.state.fields.name} onChange={this.handleChange} error={errors.has('name')} />
-								{errors.has('name') && <Header size='tiny' className='custom-error' color='red'>
-                                    {errors.first('name')}
-                                </Header>}
-								
 								<div className="field">
 									<label>Document Type</label>
 									<select name='document_type' onChange={this.handleChange} value={this.state.fields.document_type}>
@@ -253,6 +247,19 @@ class Page extends React.Component {
 								{errors.has('document_type') && <Header size='tiny' className='custom-error' color='red'>
                                     {errors.first('document_type')}
                                 </Header>}
+								
+								<div className="field">
+									<label>Upload Type</label>
+									<select name='upload_type' onChange={this.handleChange} value={this.state.fields.document_type}>
+										<option value="">Select</option>
+										<option value="Single Upload">Single Upload</option>
+										<option value="Bulk Upload">Bulk Upload</option>
+									</select>
+								</div>
+								{errors.has('upload_type') && <Header size='tiny' className='custom-error' color='red'>
+                                    {errors.first('upload_type')}
+                                </Header>}
+								
 								<div className="field">
 									<label>Files</label>
 									<input name="document_file" type="file" accept=".jpg,.jpeg,.png,.pdf" multiple={true} onChange={this.handleFileChange} />

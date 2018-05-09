@@ -83612,14 +83612,14 @@ var Page = function (_React$Component) {
 		var _this = _possibleConstructorReturn(this, (Page.__proto__ || Object.getPrototypeOf(Page)).call(this, props));
 
 		_this.validator = new __WEBPACK_IMPORTED_MODULE_6_ree_validate__["a" /* default */]({
-			name: 'required',
-			document_type: 'required'
+			document_type: 'required',
+			upload_type: 'required'
 		});
 
 		_this.state = {
 			fields: {
-				name: '',
 				document_type: '',
+				upload_type: '',
 				document_file: ''
 			},
 			responseError: {
@@ -83653,7 +83653,6 @@ var Page = function (_React$Component) {
 			this.props.dispatch(__WEBPACK_IMPORTED_MODULE_5__services_documentService__["d" /* featchData */](id)).then(function (response) {
 				_this2.setState({
 					fields: {
-						name: response.data.name,
 						document_type: response.data.document_type,
 						document_file: ''
 					},
@@ -83822,7 +83821,7 @@ var Page = function (_React$Component) {
 					if (ext == 'pdf') {
 						var file_url = __WEBPACK_IMPORTED_MODULE_7__wcst___default.a.server_url + 'dist/img/doc-icon.png';
 					} else {
-						var file_url = __WEBPACK_IMPORTED_MODULE_7__wcst___default.a.server_url + 'storage/' + file.file_name;
+						var file_url = __WEBPACK_IMPORTED_MODULE_7__wcst___default.a.server_url + 'uploads/' + file.file_name;
 					}
 					document_file_html.push(__WEBPACK_IMPORTED_MODULE_0_react___default.a.createElement(
 						__WEBPACK_IMPORTED_MODULE_1_semantic_ui_react__["l" /* List */].Item,
@@ -83895,12 +83894,6 @@ var Page = function (_React$Component) {
 									__WEBPACK_IMPORTED_MODULE_0_react___default.a.createElement(
 										__WEBPACK_IMPORTED_MODULE_1_semantic_ui_react__["f" /* Form */],
 										null,
-										__WEBPACK_IMPORTED_MODULE_0_react___default.a.createElement(__WEBPACK_IMPORTED_MODULE_1_semantic_ui_react__["f" /* Form */].Input, { fluid: true, label: 'Document Name', name: 'name', placeholder: 'Document Name', value: this.state.fields.name, onChange: this.handleChange, error: errors.has('name') }),
-										errors.has('name') && __WEBPACK_IMPORTED_MODULE_0_react___default.a.createElement(
-											__WEBPACK_IMPORTED_MODULE_1_semantic_ui_react__["h" /* Header */],
-											{ size: 'tiny', className: 'custom-error', color: 'red' },
-											errors.first('name')
-										),
 										__WEBPACK_IMPORTED_MODULE_0_react___default.a.createElement(
 											'div',
 											{ className: 'field' },
@@ -83953,6 +83946,39 @@ var Page = function (_React$Component) {
 											__WEBPACK_IMPORTED_MODULE_1_semantic_ui_react__["h" /* Header */],
 											{ size: 'tiny', className: 'custom-error', color: 'red' },
 											errors.first('document_type')
+										),
+										__WEBPACK_IMPORTED_MODULE_0_react___default.a.createElement(
+											'div',
+											{ className: 'field' },
+											__WEBPACK_IMPORTED_MODULE_0_react___default.a.createElement(
+												'label',
+												null,
+												'Upload Type'
+											),
+											__WEBPACK_IMPORTED_MODULE_0_react___default.a.createElement(
+												'select',
+												{ name: 'upload_type', onChange: this.handleChange, value: this.state.fields.document_type },
+												__WEBPACK_IMPORTED_MODULE_0_react___default.a.createElement(
+													'option',
+													{ value: '' },
+													'Select'
+												),
+												__WEBPACK_IMPORTED_MODULE_0_react___default.a.createElement(
+													'option',
+													{ value: 'Single Upload' },
+													'Single Upload'
+												),
+												__WEBPACK_IMPORTED_MODULE_0_react___default.a.createElement(
+													'option',
+													{ value: 'Bulk Upload' },
+													'Bulk Upload'
+												)
+											)
+										),
+										errors.has('upload_type') && __WEBPACK_IMPORTED_MODULE_0_react___default.a.createElement(
+											__WEBPACK_IMPORTED_MODULE_1_semantic_ui_react__["h" /* Header */],
+											{ size: 'tiny', className: 'custom-error', color: 'red' },
+											errors.first('upload_type')
 										),
 										__WEBPACK_IMPORTED_MODULE_0_react___default.a.createElement(
 											'div',
@@ -84255,7 +84281,7 @@ var Page = function (_React$Component) {
 					if (ext == 'pdf') {
 						var file_url = __WEBPACK_IMPORTED_MODULE_9__wcst___default.a.server_url + 'dist/img/doc-icon.png';
 					} else {
-						var file_url = __WEBPACK_IMPORTED_MODULE_9__wcst___default.a.server_url + 'storage/' + file.file_name;
+						var file_url = __WEBPACK_IMPORTED_MODULE_9__wcst___default.a.server_url + 'uploads/' + file.file_name;
 					}
 					document_file_html.push(__WEBPACK_IMPORTED_MODULE_1_react___default.a.createElement(
 						__WEBPACK_IMPORTED_MODULE_2_semantic_ui_react__["g" /* Grid */].Column,
@@ -84265,7 +84291,7 @@ var Page = function (_React$Component) {
 							null,
 							__WEBPACK_IMPORTED_MODULE_1_react___default.a.createElement(
 								'a',
-								{ href: __WEBPACK_IMPORTED_MODULE_9__wcst___default.a.server_url + 'storage/' + file.file_name, target: '_blank' },
+								{ href: __WEBPACK_IMPORTED_MODULE_9__wcst___default.a.server_url + 'uploads/' + file.file_name, target: '_blank' },
 								__WEBPACK_IMPORTED_MODULE_1_react___default.a.createElement(__WEBPACK_IMPORTED_MODULE_2_semantic_ui_react__["j" /* Image */], { src: file_url })
 							)
 						)
@@ -85634,9 +85660,6 @@ var Page = function (_React$Component) {
             this.avatar = __WEBPACK_IMPORTED_MODULE_0_react___default.a.createElement(
                 'span',
                 null,
-                __WEBPACK_IMPORTED_MODULE_0_react___default.a.createElement(__WEBPACK_IMPORTED_MODULE_3_semantic_ui_react__["j" /* Image */], { avatar: true, src: __webpack_require__(1091),
-                    verticalAlign: 'top' }),
-                ' ',
                 this.props.userName
             );
             return __WEBPACK_IMPORTED_MODULE_0_react___default.a.createElement(
@@ -85761,12 +85784,7 @@ Page.propTypes = {
 /* harmony default export */ __webpack_exports__["a"] = (Page);
 
 /***/ }),
-/* 1091 */
-/***/ (function(module, exports) {
-
-module.exports = "/images/boy.png?b98f0297d2f0954b97cdc50cf081ff29";
-
-/***/ }),
+/* 1091 */,
 /* 1092 */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 

@@ -44,8 +44,7 @@ class Page extends React.Component {
     render() {
         this.avatar = (
             <span>
-                 <Image avatar src={require('../../../images/avatar/boy.png')}
-                        verticalAlign='top'/> {this.props.userName}
+				{this.props.userName}
             </span>
         );
         return (

@@ -30,7 +30,17 @@ class UserController extends Controller {
 				$q->where('slug', 'admin');
 			});
 		} else if($user->inRole('admin')) {
-			$query = User::where('parent_user', Auth::user()->id);
+			$user_id = $user->id;
+			$query = User::with(array(
+				'roles' => function($query){
+					$query->select('id', 'name');
+				},
+				'parentClient' => function($query){
+					$query->select('id', 'name');
+				}))->where(function($query) use ($user_id) {
+					$query->where('parent_user', $user_id);
+					$query->orWhere('parent_client', $user_id);
+				});
 		}
 
 		return DataTables::eloquent($query)
@@ -38,6 +48,12 @@ class UserController extends Controller {
 		->addColumn('action', function($user){
 			$buttons = '<a href="'.route('user.edit', $user->id).'" class="btn btn-xs btn-primary"><i class="glyphicon glyphicon-edit"></i> Edit</a>';
 			return $buttons;
+		})
+		->editColumn('parent_client.name', function($user){
+			if($user->parent_client){
+				return $user->parentClient->name;
+			}
+			return "-";
 		})
 		->editColumn('created_at', function($user){
 			return $user->created_at ? with(new Carbon($user->created_at))->format('d/m/Y') : '';
@@ -55,6 +71,10 @@ class UserController extends Controller {
 		$data['page_description'] = 'Information about user';
 		$data['action'] = 'insert';
 		$data['url'] = route('user.store');
+		$user = Auth::user();
+		if($user->inRole('admin')) {
+			$data['clients'] = User::where('parent_user', Auth::user()->id)->pluck('name', 'id');
+		}
 		
         return view('pages.user.form', compact('data'));
     }
@@ -63,6 +83,8 @@ class UserController extends Controller {
     {
 		$validator = Validator::make($request->all(), [
             'name' => 'required',
+            'user_type' => 'sometimes|required',
+            'client_id' => 'required_if:user_type,==,user',
             'email' => 'required|email|unique:users',
             'password' => 'required|min:6',
         ]);
@@ -72,19 +94,35 @@ class UserController extends Controller {
         }
 		
 		$login_user = Auth::user();
+		$parent_client = 0;
+		if($login_user->inRole('super')){
+			$parent_user = $login_user->id;
+		} else if($login_user->inRole('admin')){
+			if($request->input('user_type') == 'client'){
+				$parent_user = $login_user->id;
+			} else {
+				$parent_user = $request->input('client_id');
+				$parent_client = $login_user->id;
+			}
+		}
 		
 		$user = User::create([
 			'name' => $request->input('name'),
 			'email' => $request->input('email'),
 			'password' => bcrypt($request->input('password')),
 			'status' => $request->input('status'),
-			'parent_user' => $login_user->id,
+			'parent_user' => $parent_user,
+			'parent_client' => $parent_client,
 		]);
 		
 		if($login_user->inRole('super')){
 			$user->roles()->attach(2);
 		} else if($login_user->inRole('admin')){
-			$user->roles()->attach(3);
+			if($request->input('user_type') == 'client'){
+				$user->roles()->attach(4);
+			} else {
+				$user->roles()->attach(3);
+			}
 		}
 		$request->session()->flash('success','User created successfully');
 		return response()->json(['success' => true, 'redirect' => route('user.index')]);
@@ -102,6 +140,15 @@ class UserController extends Controller {
 		
 		$data['url'] = route('user.update', $user->id);
 		
+		$login_user = Auth::user();
+		if($login_user->inRole('admin')) {
+			$data['clients'] = User::where('parent_user', Auth::user()->id)->pluck('name', 'id');
+			$user->user_type = $user->roles[0]->slug;
+			if($user->user_type == 'user'){
+				$user->client_id = $user->parent_user;
+			}
+		}
+		
         return view('pages.user.form', compact('user', 'data'));
     }
 	
@@ -109,6 +156,8 @@ class UserController extends Controller {
 	{
 		$validator = Validator::make($request->all(), [
             'name' => 'required',
+			'user_type' => 'sometimes|required',
+            'client_id' => 'required_if:user_type,==,user',
             'email' => 'unique:users,email,'.$user->id,
             'password' => 'min:6|nullable',
         ]);
@@ -122,6 +171,17 @@ class UserController extends Controller {
 			$data['password'] = bcrypt($request->input('password'));
 		} else {
 			$data = $request->except('password');
+		}
+		
+		$login_user = Auth::user();
+		if($login_user->inRole('admin')){
+			$parent_client = 0;
+			if($request->input('user_type') == 'client'){
+				$data['parent_user'] = $login_user->id;
+			} else {
+				$data['parent_user'] = $request->input('client_id');
+				$data['parent_client'] = $login_user->id;
+			}
 		}
         $user->update($data);
 		

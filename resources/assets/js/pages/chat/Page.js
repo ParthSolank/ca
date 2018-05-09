@@ -138,11 +138,11 @@ class Page extends React.Component {
 			if(ext == 'pdf'){
 				var file_url  = Wcst.server_url + 'dist/img/doc-icon.png';
 			} else {
-				var file_url  = Wcst.server_url + 'storage/' + file.file_name;
+				var file_url  = Wcst.server_url + 'uploads/' + file.file_name;
 			}
 			document_file_html.push(
 				<Grid.Column key={file.id}>
-						<Segment><a href={Wcst.server_url + 'storage/' + file.file_name} target="_blank"><Image src={file_url} /></a></Segment>
+						<Segment><a href={Wcst.server_url + 'uploads/' + file.file_name} target="_blank"><Image src={file_url} /></a></Segment>
 				</Grid.Column>
 			);
     });

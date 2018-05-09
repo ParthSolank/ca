@@ -96,7 +96,10 @@ class DocumentController extends Controller {
 		]);
 		
 		foreach ($request->document_file as $document_file) {
-			$file_name = $document_file->store('documents');
+			$file_name = $document_file->hashName();
+			//$file_name = $document_file->store('documents');
+			
+			Storage::disk('public_uploads')->put($file_name, file_get_contents($document_file));
 			DocumentFiles::create([
 				'document_id' => $document->id,
 				'ori_name' => $document_file->getClientOriginalName(),
@@ -129,7 +132,10 @@ class DocumentController extends Controller {
 		
 		if($request->has('document_file')){
 			foreach ($request->file('document_file') as $document_file) {
-				$file_name = $document_file->store('documents');
+				$file_name = $document_file->hashName();
+				//$file_name = $document_file->store('documents');
+				
+				Storage::disk('public_uploads')->put($file_name, file_get_contents($document_file));
 				DocumentFiles::create([
 					'document_id' => $document->id,
 					'ori_name' => $document_file->getClientOriginalName(),
@@ -160,7 +166,8 @@ class DocumentController extends Controller {
 			
 			if($document->files->isNotEmpty()){
 				foreach($document->files as $file){
-					Storage::delete($file->file_name);
+					//Storage::delete($file->file_name);
+					Storage::disk('public_uploads')->delete($file->file_name);
 					DocumentFiles::find($file->id)->delete();
 				}
 			}
@@ -191,7 +198,8 @@ class DocumentController extends Controller {
 			$file = DocumentFiles::find($file);
 			
 			if($file) {
-				Storage::delete($file->file_name);
+				//Storage::delete($file->file_name);
+				Storage::disk('public_uploads')->delete($file->file_name);
 				$file->delete();
 				
 				return response()->json([

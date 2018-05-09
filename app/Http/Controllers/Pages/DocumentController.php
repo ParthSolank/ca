@@ -24,17 +24,29 @@ class DocumentController extends Controller {
 	
 	public function getData()
 	{
-		$user_id = Auth::user()->id;
-		$query = Document::with(array(
-			'user' => function($q){
-				$q->select('id', 'name');
-			},
-		))
-		->whereHas('user', function($q) use ($user_id){
-			$q->where('parent_user', $user_id);
-		})
-		->orderByRaw("FIELD(status , 'unread', 'read') ASC")
-		->orderBy('updated_at', 'DESC');
+		$user = Auth::user();
+		$user_id = $user->id;
+		if($user->inRole('admin')) {
+			$query = Document::with(array(
+				'user.parentClient' => function($q){
+					$q->select('id', 'name');
+				}
+			));
+			$query->whereHas('user', function($q) use ($user_id){
+				$q->where('parent_client', $user_id);
+			});
+		} else if($user->inRole('client')){
+			$query = Document::with(array(
+				'user' => function($q){
+					$q->select('id', 'name');
+				}
+			));
+			$query->whereHas('user', function($q) use ($user_id){
+				$q->where('parent_user', $user_id);
+			});
+		}
+		$query->orderByRaw("FIELD(status , 'unread', 'read') ASC");
+		$query->orderBy('updated_at', 'DESC');
 
 		return DataTables::eloquent($query)
 		->addIndexColumn()
@@ -54,7 +66,12 @@ class DocumentController extends Controller {
 	
 	public function show(Document $document)
 	{
-		$doc_user = User::find($document->user_id)->parent_user;
+		$user = Auth::user();
+		if($user->inRole('admin')) {
+			$doc_user = User::find($document->user_id)->parent_client;
+		} else if($user->inRole('client')){
+			$doc_user = User::find($document->user_id)->parent_user;
+		}
 		if (Gate::denies('document-access', $doc_user)) {
 			abort(404);
 		}

@@ -10,11 +10,11 @@ class User extends Authenticatable
     use Notifiable;
 
     protected $fillable = [
-        'name', 'email', 'password', 'status', 'parent_user'
+        'name', 'email', 'password', 'status', 'parent_user', 'parent_client'
     ];
 
     protected $hidden = [
-        'password', 'remember_token', 'updated_at', 'parent_user', 'created_at'
+        'password', 'remember_token', 'updated_at', 'parent_user', 'parent_client', 'created_at'
     ];
 	
 	public function roles()
@@ -36,4 +36,8 @@ class User extends Authenticatable
     {
         return $this->roles()->where('slug', $roleSlug)->count() == 1;
     }
+	
+	public function parentClient() { 
+		return $this->belongsTo( 'App\User', 'parent_user', 'id'); 
+	}
 }

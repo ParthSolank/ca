@@ -31,8 +31,11 @@ class AuthServiceProvider extends ServiceProvider
 		Gate::define('see-only-admin', function ($user) {
 			return $user->inRole('admin');
 		});
+		Gate::define('see-only-client', function ($user) {
+			return $user->inRole('client');
+		});
 		Gate::define('user-access', function ($user, $child_user) {
-			return $user->id == $child_user->parent_user;
+			return $user->id == $child_user->parent_user OR $user->id == $child_user->parent_client;
 		});
 		Gate::define('document-access', function ($user, $document) {
 			return $user->id == $document;

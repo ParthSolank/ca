@@ -53,6 +53,9 @@
 						<th>Name</th>
 						<th>Type</th>
 						<th>User</th>
+						@can('see-only-admin')
+						<th>Client</th>
+						@endcan
 						<th>Created Date</th>
 						<th>Updated Date</th>
 						<th>Status</th>
@@ -85,6 +88,7 @@ $(function() {
             {data: 'name', orderable: false},
             {data: 'document_type', orderable: false},
             {data: 'user.name', orderable: false},
+			@can('see-only-admin'){data: 'user.parent_client.name', defaultContent: "-", orderable: false, searchable: false},@endcan
             {data: 'created_at', searchable: false, orderable: false},
             {data: 'updated_at', searchable: false, orderable: false},
 			{data: 'status', orderable: false, searchable: false},

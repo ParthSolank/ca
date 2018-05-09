@@ -45,14 +45,14 @@
 					@foreach ($document->files as $file)
 						<div class="col-lg-2 col-xs-6">
 							<div class="doc-file">
-								<a href="{{ url('storage/' . $file->file_name) }}" target="_blank">
+								<a href="{{ url('uploads/' . $file->file_name) }}" target="_blank">
 									@if(File::extension($file->file_name) == 'pdf') 
 										<img src="{{ url('/dist/img/doc-icon.png') }}" class="img-responsive"/>
 									@else
-										<img src="{{ url('storage/' . $file->file_name) }}" class="img-responsive"/>
+										<img src="{{ url('uploads/' . $file->file_name) }}" class="img-responsive"/>
 									@endif
 								</a>
-								<a href="{{ url('storage/' . $file->file_name) }}" class="btn btn-success btn-xs" target="_blank"><i class="fa fa-thumbs-o-up"></i> View</a>
+								<a href="{{ url('uploads/' . $file->file_name) }}" class="btn btn-success btn-xs" target="_blank"><i class="fa fa-thumbs-o-up"></i> View</a>
 							</div>
 						</div>
 					@endforeach

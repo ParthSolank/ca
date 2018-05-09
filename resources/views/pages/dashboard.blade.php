@@ -6,6 +6,7 @@
       <h1>Dashboard</h1>
     </section>
     <section class="content">
+	@if(Gate::check('see-only-admin') || Gate::check('see-only-client'))
 		<div class="row">
         <div class="col-xs-6">
           <div class="small-box bg-aqua">
@@ -32,6 +33,7 @@
           </div>
         </div>
       </div>
-    </section>
+    @endif
+	</section>
 </div>
 @endsection
