@@ -24,3 +24,7 @@
     overflow: auto;
 	padding: 10px;
 }
+.doc-file img.ui.image{
+	width: 130px;
+	height: 97px;
+}

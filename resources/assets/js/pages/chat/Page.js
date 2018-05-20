@@ -205,6 +205,7 @@ class Page extends React.Component {
 								<Table.HeaderCell>Type</Table.HeaderCell>
 								<Table.HeaderCell>Created At</Table.HeaderCell>
 								<Table.HeaderCell>Updated At</Table.HeaderCell>
+								<Table.HeaderCell>Edit</Table.HeaderCell>
 							  </Table.Row>
 							</Table.Header>
 
@@ -214,6 +215,7 @@ class Page extends React.Component {
 								<Table.Cell>{this.state.data.document_type}</Table.Cell>
 								<Table.Cell>{this.state.data.created_at}</Table.Cell>
 								<Table.Cell>{this.state.data.updated_at}</Table.Cell>
+								<Table.Cell><Button size='mini' as={Link} to={'/document/'+ this.state.data.id} positive>Edit</Button></Table.Cell>
 							</Table.Row>}
 							</Table.Body>
 						 </Table>

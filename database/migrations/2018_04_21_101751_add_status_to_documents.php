@@ -14,7 +14,7 @@ class AddStatusToDocuments extends Migration
     public function up()
     {
 		Schema::table('documents', function($table) {
-			$table->enum('status', array('read', 'unread'))->default('unread')->after('document_type');
+			$table->enum('status', array('pending', 'viewed', 'processed'))->default('pending')->after('document_type');
 		});
     }
 

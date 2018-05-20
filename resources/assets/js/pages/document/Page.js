@@ -250,7 +250,7 @@ class Page extends React.Component {
 								
 								<div className="field">
 									<label>Upload Type</label>
-									<select name='upload_type' onChange={this.handleChange} value={this.state.fields.document_type}>
+									<select name='upload_type' onChange={this.handleChange} value={this.state.fields.upload_type} disabled={this.state.id ? true : false}>
 										<option value="">Select</option>
 										<option value="Single Upload">Single Upload</option>
 										<option value="Bulk Upload">Bulk Upload</option>

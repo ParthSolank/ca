@@ -23,7 +23,7 @@ class DocumentController extends Controller {
 		$sorted = json_decode($request->query('sorted'));
 		$filtered = json_decode($request->query('filtered'));
 		
-		$query = Document::where('user_id', $user->id)->orderBy('created_at', 'desc');
+		$query = Document::where('user_id', $user->id);
 		
 		if(!empty($filtered)){
 			foreach($filtered as $filter){
@@ -42,6 +42,9 @@ class DocumentController extends Controller {
 				$query->orderBy($sorted[0]->id, 'asc');
 			}
 		}
+		
+		$query->orderByRaw("FIELD(status , 'pending', 'viewed', 'processed') ASC");
+		$query->orderBy('created_at', 'DESC');
 		
 		$documents = $query->paginate($page_size);
 
@@ -77,7 +80,7 @@ class DocumentController extends Controller {
 		$user = JWTAuth::parseToken()->authenticate();
 		
 		$validator = Validator::make($request->all(), [
-            'name' => 'required',
+            'upload_type' => 'required|in:Single Upload,Bulk Upload',
             'document_type' => 'required|in:Purchase Bill,Sales Bill,Expense Bill,Deposit Slip,Payment,Others',
 			'document_file.*' => 'required|mimes:jpg,jpeg,png,pdf'
         ]);
@@ -89,26 +92,46 @@ class DocumentController extends Controller {
 			], 422);
         }
 		
-		$document = Document::create([
-			'user_id' => $user->id,
-			'name' => $request->input('name'),
-			'document_type' => $request->input('document_type'),
-		]);
-		
-		foreach ($request->document_file as $document_file) {
-			$file_name = $document_file->hashName();
-			//$file_name = $document_file->store('documents');
-			
-			Storage::disk('public_uploads')->put($file_name, file_get_contents($document_file));
-			DocumentFiles::create([
-				'document_id' => $document->id,
-				'ori_name' => $document_file->getClientOriginalName(),
-				'file_name' => $file_name
+		if($request->input('upload_type') == 'Single Upload'){
+			$document = Document::create([
+				'user_id' => $user->id,
+				'document_type' => $request->input('document_type'),
+				'upload_type' => $request->input('upload_type'),
 			]);
+			
+			$document->update(['name' => 'Document_'.$document->id]);
+			
+			foreach ($request->document_file as $document_file) {
+				$file_name = $document_file->hashName();
+				//$file_name = $document_file->store('documents');
+				
+				Storage::disk('public_uploads')->put($file_name, file_get_contents($document_file));
+				$document->files()->create([
+					'ori_name' => $document_file->getClientOriginalName(),
+					'file_name' => $file_name
+				]);
+			}
+		} else {
+			foreach ($request->document_file as $document_file) {
+				$document = Document::create([
+					'user_id' => $user->id,
+					'document_type' => $request->input('document_type'),
+					'upload_type' => $request->input('upload_type'),
+				]);
+				
+				$document->update(['name' => 'Document_'.$document->id]);
+				
+				$file_name = $document_file->hashName();
+				
+				Storage::disk('public_uploads')->put($file_name, file_get_contents($document_file));
+				$document->files()->create([
+					'ori_name' => $document_file->getClientOriginalName(),
+					'file_name' => $file_name
+				]);
+			}
 		}
 		
 		return response()->json([
-            'document'  => $document,
 			'message'	=> 'Successfully added.'
         ], 200);
 	}
@@ -116,7 +139,6 @@ class DocumentController extends Controller {
 	public function update(Request $request, Document $document)
     {
 		$validator = Validator::make($request->all(), [
-            'name' => 'required',
             'document_type' => 'required|in:Purchase Bill,Sales Bill,Expense Bill,Deposit Slip,Payment,Others',
 			'document_file.*' => 'sometimes|required|mimes:jpg,jpeg,png,pdf'
         ]);
@@ -128,7 +150,7 @@ class DocumentController extends Controller {
 			], 422);
         }
 		
-		$data = $request->only('name', 'document_type');
+		$data = $request->only('document_type');
 		
 		if($request->has('document_file')){
 			foreach ($request->file('document_file') as $document_file) {
@@ -136,15 +158,14 @@ class DocumentController extends Controller {
 				//$file_name = $document_file->store('documents');
 				
 				Storage::disk('public_uploads')->put($file_name, file_get_contents($document_file));
-				DocumentFiles::create([
-					'document_id' => $document->id,
+				$document->files()->create([
 					'ori_name' => $document_file->getClientOriginalName(),
 					'file_name' => $file_name
 				]);
 			}
-			
-			$data['status'] = 'unread';
 		}
+		
+		$data['status'] = 'unread';
 		
 		$document->fill($data)->save();
 		
@@ -213,5 +234,30 @@ class DocumentController extends Controller {
 			"error" => "not_found",
 			"message" => "Not Found."
 		], 422);
+	}
+	
+	public function featchDocuments(Request $request)
+    {
+		$user = JWTAuth::parseToken()->authenticate();
+		$user_id = $user->id;
+		
+		$page_size = $request->query('page_size');
+		$document_type = $request->query('document_type');
+		$query = DocumentFiles::whereHas('document', function($q) use ($user_id){
+			$q->where('user_id', $user_id);
+		});
+		if($document_type){
+			$query->whereHas('document', function($q) use ($document_type){
+				$q->where('document_type', $document_type);
+			});
+		}
+		$query->orderBy('id', 'DESC');
+		
+		$files = $query->paginate($page_size);
+
+		return response()->json([
+            'data'  => $files,
+			'message'	=> 'Successfully get data.'
+        ], 200);
 	}
 }

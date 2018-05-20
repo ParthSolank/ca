@@ -10,6 +10,16 @@
       </div>
       <ul class="sidebar-menu" data-widget="tree">
         <li class="{{ Request::is('admin/dashboard') ? 'active' : '' }}"><a href="{{ route('dashboard') }}"><i class="fa fa-dashboard"></i> <span>Dashboard</span></a></li>
+		@can('see-only-admin')
+		<li class="{{ Request::is('admin/client') ? 'active' : '' }}">
+          <a href="{{ route('client.index') }}"><i class="fa fa-cc"></i> 
+			<span>Client</span>
+            <span class="pull-right-container">
+                <i class="fa fa-angle-left pull-right"></i>
+			</span>
+          </a>
+        </li>
+		@endcan
 		@if(Gate::check('see-only-super') || Gate::check('see-only-admin'))
 		<li class="{{ Request::is('admin/user') ? 'active' : '' }}">
           <a href="{{ route('user.index') }}"><i class="fa fa-user"></i> 
@@ -17,7 +27,7 @@
 			<span>CA</span>
 		  @endcan
 		  @can('see-only-admin')
-			<span>User & Client</span>
+			<span>User</span>
 		  @endcan
             <span class="pull-right-container">
                 <i class="fa fa-angle-left pull-right"></i>

@@ -38,8 +38,9 @@ class UserController extends Controller {
 				'parentClient' => function($query){
 					$query->select('id', 'name');
 				}))->where(function($query) use ($user_id) {
-					$query->where('parent_user', $user_id);
-					$query->orWhere('parent_client', $user_id);
+					//$query->where('parent_user', $user_id);
+					//$query->orWhere('parent_client', $user_id);
+					$query->where('parent_client', $user_id);
 				});
 		}
 
@@ -73,7 +74,7 @@ class UserController extends Controller {
 		$data['url'] = route('user.store');
 		$user = Auth::user();
 		if($user->inRole('admin')) {
-			$data['clients'] = User::where('parent_user', Auth::user()->id)->pluck('name', 'id');
+			$data['clients'] = User::where('parent_user',$user->id)->pluck('name', 'id');
 		}
 		
         return view('pages.user.form', compact('data'));
@@ -85,7 +86,8 @@ class UserController extends Controller {
             'name' => 'required',
             'user_type' => 'sometimes|required',
             'client_id' => 'required_if:user_type,==,user',
-            'email' => 'required|email|unique:users',
+            'username' => 'required|unique:users|max:20',
+            'email' => 'nullable|email|unique:users',
             'password' => 'required|min:6',
         ]);
 		
@@ -108,6 +110,7 @@ class UserController extends Controller {
 		
 		$user = User::create([
 			'name' => $request->input('name'),
+			'username' => $request->input('username'),
 			'email' => $request->input('email'),
 			'password' => bcrypt($request->input('password')),
 			'status' => $request->input('status'),
@@ -158,7 +161,8 @@ class UserController extends Controller {
             'name' => 'required',
 			'user_type' => 'sometimes|required',
             'client_id' => 'required_if:user_type,==,user',
-            'email' => 'unique:users,email,'.$user->id,
+			'username' => 'required|max:20|unique:users,username,'.$user->id,
+            'email' => 'nullable|unique:users,email,'.$user->id,
             'password' => 'min:6|nullable',
         ]);
 		

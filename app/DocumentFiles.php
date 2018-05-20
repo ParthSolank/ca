@@ -13,4 +13,8 @@ class DocumentFiles extends Model
     protected $hidden = [
         'document_id', 'created_at', 'updated_at'
     ];
+	
+	public function document() { 
+		return $this->belongsTo('App\Document'); 
+	}
 }

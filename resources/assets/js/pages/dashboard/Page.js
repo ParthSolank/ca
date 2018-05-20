@@ -86,13 +86,15 @@ class Page extends React.Component {
                                 <Grid.Row>
                                     <Grid.Column>
 										<Button as={Link} to="/document" positive compact style={{lineHeight: '2em'}}>Add Document</Button>
+										<Button as={Link} to="/documents" color='purple' compact style={{lineHeight: '2em'}}>View Documents</Button>
 										
 										<ReactTable
           columns={[
             {
               Header: "Name",
               accessor: "name",
-			  filterable: true,
+			  filterable: false,
+			  sortable: false,
             },
             {
               Header: "Document Type",
@@ -111,8 +113,8 @@ class Page extends React.Component {
 			  sortable: false,
 			  Cell: ({value}) => (
 				<span>
-				{(value == 'unread') ? <Label size='mini' color='red'>Unread</Label> : 
-				<Label size='mini' color='green'>Read</Label>}
+				{(value == 'pending') ? <Label size='mini' color='red'>Pending</Label> : 
+				(value == 'viewed') ? <Label size='mini' color='yellow'>Viewed</Label> : <Label size='mini' color='green'>Processed</Label>}
 				</span>
 			  )
             },

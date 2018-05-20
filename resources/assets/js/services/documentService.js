@@ -3,7 +3,7 @@ import * as action from '../store/actions'
 
 export function store(fields) {
 	var formData = new FormData();
-	formData.append("name", fields.name);
+	formData.append("upload_type", fields.upload_type);
 	formData.append("document_type", fields.document_type);
 	
 	var files = fields.document_file;
@@ -117,6 +117,25 @@ export function deleteFile(doc, id) {
 	return dispatch => (
         new Promise((resolve, reject) => {
             Http.delete('../api/document/file/' + doc + '/' + id)
+                .then(res => {
+                    return resolve(res.data);
+                })
+                .catch(err => {
+                    const statusCode = err.response.status;
+                    const data = {
+                        error: err.response.data.message,
+                        statusCode,
+                    };
+                    return reject(data);
+                })
+        })
+    )
+}
+
+export function featchAllData(page, pageSize, document_type) {
+    return dispatch => (
+        new Promise((resolve, reject) => {
+            Http.get('../api/documents?page=' + page + '&page_size=' + pageSize + '&document_type=' + document_type)
                 .then(res => {
                     return resolve(res.data);
                 })

@@ -10,7 +10,7 @@ class User extends Authenticatable
     use Notifiable;
 
     protected $fillable = [
-        'name', 'email', 'password', 'status', 'parent_user', 'parent_client'
+        'name', 'email', 'username', 'password', 'status', 'parent_user', 'parent_client', 'business_type', 'name_ppd', 'pan_no', 'gst_no', 'mobile', 'address'
     ];
 
     protected $hidden = [
@@ -40,4 +40,5 @@ class User extends Authenticatable
 	public function parentClient() { 
 		return $this->belongsTo( 'App\User', 'parent_user', 'id'); 
 	}
+	
 }

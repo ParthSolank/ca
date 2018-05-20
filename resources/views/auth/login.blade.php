@@ -36,11 +36,11 @@
     <form method="POST" action="{{ route('login') }}">
 		{{ csrf_field() }}
       <div class="form-group has-feedback">
-	   <input id="email" type="email" class="form-control" placeholder="Email" name="email" value="{{ old('email') }}" required autofocus>
+	   <input id="identity" type="text" class="form-control" placeholder="Email or Username" name="identity" value="{{ old('identity') }}" required autofocus>
 		<span class="glyphicon glyphicon-envelope form-control-feedback"></span>
-		@if ($errors->has('email'))
+		@if ($errors->has('identity'))
 			<span class="text-danger">
-				<strong>{{ $errors->first('email') }}</strong>
+				<strong>{{ $errors->first('identity') }}</strong>
 			</span>
 		@endif
       </div>

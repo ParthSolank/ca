@@ -18,7 +18,7 @@ class CreateUsersTable extends Migration
             $table->increments('id');
 			$table->unsignedInteger('parent_user');
             $table->string('name');
-            $table->string('email')->unique();
+            $table->string('email')->unique()->nullable();
             $table->string('password');
             $table->rememberToken();
 			$table->enum('status', array('active', 'inactive'))->default('active');

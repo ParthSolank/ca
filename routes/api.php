@@ -32,3 +32,5 @@ Route::group(['prefix'=> 'chat'],function(){
     Route::get("/count/data",'Front\ChatController@chatCount');
 	Route::get("/unread/message",'Front\ChatController@unreadMessage');
 });
+
+Route::get("/documents",'Front\DocumentController@featchDocuments');

@@ -12,19 +12,19 @@
           <div class="small-box bg-aqua">
             <div class="inner">
               <h3 class="unread_doc">0</h3>
-              <p>Unread Documents</p>
+              <p><a href="{{ route('document.index') }}" style="color:white;">Unread Documents</a></p>
             </div>
             <div class="icon">
               <i class="ion ion-document"></i>
             </div>
-            <a href="{{ route('document.index') }}"" class="small-box-footer">More info <i class="fa fa-arrow-circle-right"></i></a>
+            <a href="{{ route('document.index') }}" class="small-box-footer">More info <i class="fa fa-arrow-circle-right"></i></a>
           </div>
         </div>
         <div class="col-xs-6">
           <div class="small-box bg-green">
             <div class="inner">
               <h3 class="unread_chat">0</h3>
-              <p>Unread Messages</p>
+              <p><a href="{{ route('chat.index') }}" style="color:white;">Unread Messages</a></p>
             </div>
             <div class="icon">
               <i class="ion ion-email"></i>

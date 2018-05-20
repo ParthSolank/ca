@@ -22,6 +22,7 @@
 							<th>User</th>
 							<th>Created At</th>
 							<th>Updated At</th>
+							<th>Processed</th>
 						</tr>
 						<tr>
 							<td>{{ $document->name }}</td>
@@ -29,6 +30,7 @@
 							<td>{{ $document->user->name }}</td>
 							<td>{{ $document->created_at }}</td>
 							<td>{{ $document->updated_at }}</td>
+							<td>{{ Form::checkbox('status', 'processed', $document->status == 'processed' ? true : false, ['id' => 'status']) }}</td>
 						</tr>
 					  </tbody>
 					</table>
@@ -164,11 +166,18 @@ $(function() {
 							html += '<span class="direct-chat-timestamp pull-right">' + data[key]['created_at'] + '</span>';
 						}
 						html += '</div>';
-						if(data[key]['user_id'] == '{{ Auth::user()->id }}'){
-							html += '<img class="direct-chat-img" src="{{ url('/dist/img/admin-chat.png') }}">';
-						} else {
+						var slug = data[key]['user']['roles'][0]['slug'];
+						
+						if(slug == 'admin'){
+							html += '<img class="direct-chat-img" src="{{ url('/dist/img/ca-chat.png') }}">';
+						} else if(slug == 'client'){
+							html += '<img class="direct-chat-img" src="{{ url('/dist/img/client-chat.png') }}">';
+						} else if(slug == 'user'){
 							html += '<img class="direct-chat-img" src="{{ url('/dist/img/user-chat.png') }}">';
+						} else if(slug == 'staff') {
+							html += '<img class="direct-chat-img" src="{{ url('/dist/img/staff-chat.png') }}">';
 						}
+						
 						html += '<div class="direct-chat-text">' + data[key]['message'] + '</div>';
 						html += '</div>';
 					}
@@ -188,6 +197,22 @@ $(function() {
 	}
 	
 	chat();
+	
+	$('#status').on('change', function() {
+		if ($(this).is(':checked')) {
+			var status = $(this).val();
+		} else {
+			var status = 'viewed';
+		}
+		$.ajax({
+			url: "{{ route('document.status', ['document' => $document->id]) }}",
+			type: 'POST',
+			data: {status: status},
+			dataType: 'json',
+			success: function(json) {
+			}
+		});
+	});
 });
 </script>
 @endsection

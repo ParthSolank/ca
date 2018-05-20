@@ -45,16 +45,18 @@ class DocumentController extends Controller {
 				$q->where('parent_user', $user_id);
 			});
 		}
-		$query->orderByRaw("FIELD(status , 'unread', 'read') ASC");
+		$query->orderByRaw("FIELD(status , 'pending', 'viewed', 'processed') ASC");
 		$query->orderBy('updated_at', 'DESC');
 
 		return DataTables::eloquent($query)
 		->addIndexColumn()
 		->editColumn('status', function($document){
-			if($document->status == 'unread'){
-				return '<span class="text-bold" style="color: red;">Need to check</span>';
+			if($document->status == 'pending'){
+				return '<span class="text-bold" style="color: red;">Pending</span>';
+			} else if($document->status == 'viewed'){
+				return '<span class="text-bold" style="color: #605ca8;">Viewed</span>';
 			}
-			return '<span class="text-bold text-success">Reviewed</span>';
+			return '<span class="text-bold text-success">Processed</span>';
 		})
 		->addColumn('action', function($document){
 			$buttons = '<a href="'.route('document.show', $document->id).'" class="btn btn-xs btn-success"><i class="glyphicon glyphicon-eye-open"></i> Show</a>';
@@ -72,14 +74,32 @@ class DocumentController extends Controller {
 		} else if($user->inRole('client')){
 			$doc_user = User::find($document->user_id)->parent_user;
 		}
+		
 		if (Gate::denies('document-access', $doc_user)) {
 			abort(404);
 		}
 		
-		$document->status = 'read';
-		$document->timestamps = false;
-		$document->save();
+		if($document->status == 'pending'){
+			$document->status = 'viewed';
+			$document->timestamps = false;
+			$document->save();
+		}
+		
+		if($document->status == 'pending'){
+		}
 		
         return view('pages.document.show', compact('document'));
+    }
+	
+	public function changeStatus(Request $request, Document $document)
+	{
+		if($document) {
+			$document->status = $request->input('status');
+			$document->timestamps = false;
+			$document->save();
+			return response()->json(['success' => true]);
+		}
+		
+		return response()->json(['success' => false]);
     }
 }

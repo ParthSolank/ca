@@ -16,7 +16,7 @@ class CreateDocumentsTable extends Migration
         Schema::create('documents', function (Blueprint $table) {
             $table->increments('id');
 			$table->unsignedInteger('user_id');
-			$table->string('name');
+			$table->string('name')->nullable();
 			$table->string('document_type', 20);
             $table->timestamps();
 			
