@@ -20,13 +20,13 @@ class Page extends React.Component {
     constructor(props) {
         super(props);
         this.validator = new Validator({
-            email: 'required|email',
+            username: 'required',
             password: 'required|min:6'
         });
 
         this.state = {
             credentials: {
-                email: '',
+                username: '',
                 password: ''
             },
             responseError: {
@@ -134,13 +134,13 @@ class Page extends React.Component {
                                     fluid
                                     icon='user'
                                     iconPosition='left'
-                                    name='email'
-                                    placeholder='E-mail address'
+                                    name='username'
+                                    placeholder='Username'
                                     onChange={this.handleChange}
-                                    error={errors.has('email')}
+                                    error={errors.has('username')}
                                 />
-                                {errors.has('email') && <Header size='tiny' className='custom-error' color='red'>
-                                    {errors.first('email')}
+                                {errors.has('username') && <Header size='tiny' className='custom-error' color='red'>
+                                    {errors.first('username')}
                                 </Header>}
                                 <Form.Input
                                     fluid

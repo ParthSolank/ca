@@ -58,9 +58,6 @@
 						@endcan
 						<th>Username</th>
 						<th>Email</th>
-						@can('see-only-admin')
-						<th>Type</th>
-						@endcan
 						<th>Status</th>
 						<th>Created Date</th>
 						<th>Action</th>
@@ -94,7 +91,6 @@ $(function() {
 			@can('see-only-admin'){data: 'parent_client.name', name: 'parent_client.name', defaultContent: "-", orderable: false, searchable: false},@endcan
             {data: 'username', orderable: false},
 			{data: 'email', orderable: false},
-            @can('see-only-admin'){data: 'roles[0].name', name: 'roles.slug', orderable: false},@endcan
             {data: 'status', orderable: false, searchable: false},
             {data: 'created_at', orderable: false},
 			{data: 'action', orderable: false, searchable: false},

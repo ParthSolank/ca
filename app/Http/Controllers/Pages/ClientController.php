@@ -31,10 +31,7 @@ class ClientController extends Controller {
 			});
 		} else if($user->inRole('admin')) {
 			$user_id = $user->id;
-			$query = User::where(function($query) use ($user_id) {
-				$query->where('parent_user', $user_id);
-				//$query->orWhere('parent_client', $user_id);
-			});
+			$query = User::where('parent_user', $user_id);
 		}
 
 		return DataTables::eloquent($query)
@@ -150,5 +147,10 @@ class ClientController extends Controller {
 		$request->session()->flash('success','User updated successfully');
 		
 		return response()->json(['success' => true, 'redirect' => route('client.index')]);
+    }
+	
+	public function getUsers($client_id) 
+	{
+		return User::where('parent_user', $client_id)->select('id', 'name')->get();
     }
 }

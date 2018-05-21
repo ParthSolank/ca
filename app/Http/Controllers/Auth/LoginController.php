@@ -66,7 +66,8 @@ class LoginController extends Controller
 	
 	protected function sendFailedLoginResponse(\Illuminate\Http\Request $request)
     {
-        $request->session()->put('login_error', trans('auth.failed'));
+		$request->session()->flash('message.level', 'danger');
+		$request->session()->flash('message.content', 'These credentials do not match our records.');
         throw ValidationException::withMessages(
             [
                 'identity' => [trans('auth.failed')],
@@ -117,7 +118,7 @@ class LoginController extends Controller
 	
 	public function frontLogin(\Illuminate\Http\Request $request)
     {
-		$user =  User::where('email', $request->get('email'))->get();
+		$user =  User::where('username', $request->get('email'))->get();
 		if($user->isNotEmpty()){
 			$user = User::find($user[0]->id);
 			if(!$user->inRole('user')){
@@ -136,7 +137,7 @@ class LoginController extends Controller
 		}
 		
         // grab credentials from the request
-        $credentials = $request->only('email', 'password');
+        $credentials = $request->only('username', 'password');
 
         try {
             // attempt to verify the credentials and create a token for the user
@@ -155,7 +156,7 @@ class LoginController extends Controller
         }
 
         // all good so return the token
-        $user =  User::where('email', $request->get('email'))->get();
+        $user =  User::where('username', $request->get('username'))->get();
         return response()->json([
             'user'  => $user,
             'token' => $token,

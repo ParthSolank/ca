@@ -19,10 +19,20 @@ class DocumentController extends Controller {
 	
     public function index()
 	{
-        return view('pages.document.index');
+		$data['document_type'] = [
+			null => 'Select Document Type',
+			'Purchase Bill'	=> 'Purchase Bill',
+			'Sales Bill'	=> 'Sales Bill',
+			'Expense Bill'	=> 'Expense Bill',
+			'Payment'		=> 'Payment',
+			'Others'		=> 'Others',
+		];
+		
+		$data['clients'] = User::where('parent_user', Auth::user()->id)->pluck('name', 'id');
+        return view('pages.document.index', compact('data'));
     }
 	
-	public function getData()
+	public function getData(Request $request)
 	{
 		$user = Auth::user();
 		$user_id = $user->id;
@@ -49,6 +59,37 @@ class DocumentController extends Controller {
 		$query->orderBy('updated_at', 'DESC');
 
 		return DataTables::eloquent($query)
+		->filter(function ($filter) use ($request) {
+				if ($request->has('document_type')) {
+					if($request->get('document_type') != ''){
+						$filter->where('document_type', '=', $request->get('document_type'));
+					}
+                }
+				
+				if ($request->has('client_id')) {
+					if($request->get('client_id') != ''){
+						$client_id = $request->get('client_id');
+						$filter->whereHas('user', function($q) use ($client_id){
+							$q->where('parent_user', $client_id);
+						});
+					}
+                }
+				
+				if ($request->has('user_id')) {
+					if($request->get('user_id') != ''){
+						$user_id = $request->get('user_id');
+						$filter->whereHas('user', function($q) use ($user_id){
+							$q->where('id', $user_id);
+						});
+					}
+                }
+				
+				if ($request->has('status')) {
+					if($request->get('status') != ''){
+						$filter->where('status', '=', $request->get('status'));
+					}
+                }
+		})
 		->addIndexColumn()
 		->editColumn('status', function($document){
 			if($document->status == 'pending'){

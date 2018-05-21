@@ -18,6 +18,7 @@ Route::group(['prefix' => 'admin'], function () {
 	Route::get('/user/getdata', 'Pages\UserController@getData')->name('user.data');
 	Route::resource('user','Pages\UserController');
 	Route::get('/client/getdata', 'Pages\ClientController@getData')->name('client.data');
+	Route::get('/client/{client_id}/users', 'Pages\ClientController@getUsers');
 	Route::resource('client','Pages\ClientController');
 	Route::get('/document/getdata', 'Pages\DocumentController@getData')->name('document.data');
 	Route::resource('document','Pages\DocumentController');

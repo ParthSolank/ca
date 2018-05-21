@@ -53,6 +53,7 @@
 					<tr>
 						<th>#</th>
 						<th>Name</th>
+						<th>Username</th>
 						<th>Email</th>
 						<th>Status</th>
 						<th>Created Date</th>
@@ -84,6 +85,7 @@ $(function() {
         columns: [
             {data: 'DT_Row_Index', name: 'id'},
             {data: 'name'},
+			{data: 'username', orderable: false},
             {data: 'email', orderable: false},
             {data: 'status', orderable: false, searchable: false},
             {data: 'created_at', orderable: false},

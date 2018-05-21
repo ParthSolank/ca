@@ -32,16 +32,9 @@ class UserController extends Controller {
 		} else if($user->inRole('admin')) {
 			$user_id = $user->id;
 			$query = User::with(array(
-				'roles' => function($query){
-					$query->select('id', 'name');
-				},
 				'parentClient' => function($query){
 					$query->select('id', 'name');
-				}))->where(function($query) use ($user_id) {
-					//$query->where('parent_user', $user_id);
-					//$query->orWhere('parent_client', $user_id);
-					$query->where('parent_client', $user_id);
-				});
+				}))->where('parent_client', $user_id);
 		}
 
 		return DataTables::eloquent($query)

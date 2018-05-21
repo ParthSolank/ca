@@ -38,34 +38,29 @@
 			</div>
 		</div>
 	</div>
-
-	@if($document->files->isNotEmpty())
-	<div class="row ca-docs">
-		<div class="col-xs-12">
+	
+	<div class="row">
+		<div class="col-lg-12 doc-chat">
+		@if($document->files->isNotEmpty())
 			<div class="box box-default">
-				<div class="box-body">
+				<div class="box-body ca-docs">
 					@foreach ($document->files as $file)
 						<div class="col-lg-2 col-xs-6">
 							<div class="doc-file">
-								<a href="{{ url('uploads/' . $file->file_name) }}" target="_blank">
+								<a href="javascript:void(0);" data-href="{{ url('uploads/' . $file->file_name) }}" class="doc-view">
 									@if(File::extension($file->file_name) == 'pdf') 
 										<img src="{{ url('/dist/img/doc-icon.png') }}" class="img-responsive"/>
 									@else
 										<img src="{{ url('uploads/' . $file->file_name) }}" class="img-responsive"/>
 									@endif
 								</a>
-								<a href="{{ url('uploads/' . $file->file_name) }}" class="btn btn-success btn-xs" target="_blank"><i class="fa fa-thumbs-o-up"></i> View</a>
+								<a href="javascript:void(0);" data-href="{{ url('uploads/' . $file->file_name) }}" class="btn btn-success btn-xs doc-view"><i class="fa fa-thumbs-o-up"></i> View</a>
 							</div>
 						</div>
 					@endforeach
 				</div>
 			</div>
-		</div>
-	</div>
-	@endif
-	
-	<div class="row">
-		<div class="col-lg-12">
+		@endif
           <div class="box box-warning direct-chat direct-chat-warning">
             <div class="box-header with-border">
               <h3 class="box-title">Chat</h3>
@@ -212,6 +207,23 @@ $(function() {
 			success: function(json) {
 			}
 		});
+	});
+	
+	$('.doc-view').on('click', function() {
+		var href = $(this).data('href');
+		var html = '<div class="col-lg-6 docs-view"><div class="box box-default">';
+		html += '<div class="box-body" style="height: 450px;">';
+		html += '<iframe src="' + href + '" style="width: 100%; height: 100%;"></iframe>';
+		html += '</div>';
+		html += '<div class="box-footer"><button type="button" class="btn btn-danger pull-right" id="close-doc">Close</button></div>';
+		html += '</div></div>';
+		$('.docs-view').remove();
+		$('.doc-chat').addClass('col-lg-6').after(html);
+	});
+	
+	$(document).on('click', '#close-doc', function() {
+		$('.docs-view').remove();
+		$('.doc-chat').removeClass('col-lg-6');
 	});
 });
 </script>

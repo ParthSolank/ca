@@ -80090,13 +80090,13 @@ var Page = function (_React$Component) {
         var _this = _possibleConstructorReturn(this, (Page.__proto__ || Object.getPrototypeOf(Page)).call(this, props));
 
         _this.validator = new __WEBPACK_IMPORTED_MODULE_4_ree_validate__["a" /* default */]({
-            email: 'required|email',
+            username: 'required',
             password: 'required|min:6'
         });
 
         _this.state = {
             credentials: {
-                email: '',
+                username: '',
                 password: ''
             },
             responseError: {
@@ -80244,15 +80244,15 @@ var Page = function (_React$Component) {
                                     fluid: true,
                                     icon: 'user',
                                     iconPosition: 'left',
-                                    name: 'email',
-                                    placeholder: 'E-mail address',
+                                    name: 'username',
+                                    placeholder: 'Username',
                                     onChange: this.handleChange,
-                                    error: errors.has('email')
+                                    error: errors.has('username')
                                 }),
-                                errors.has('email') && __WEBPACK_IMPORTED_MODULE_0_react___default.a.createElement(
+                                errors.has('username') && __WEBPACK_IMPORTED_MODULE_0_react___default.a.createElement(
                                     __WEBPACK_IMPORTED_MODULE_1_semantic_ui_react__["h" /* Header */],
                                     { size: 'tiny', className: 'custom-error', color: 'red' },
-                                    errors.first('email')
+                                    errors.first('username')
                                 ),
                                 __WEBPACK_IMPORTED_MODULE_0_react___default.a.createElement(__WEBPACK_IMPORTED_MODULE_1_semantic_ui_react__["f" /* Form */].Input, {
                                     fluid: true,

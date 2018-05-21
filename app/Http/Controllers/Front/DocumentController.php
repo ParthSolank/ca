@@ -165,7 +165,7 @@ class DocumentController extends Controller {
 			}
 		}
 		
-		$data['status'] = 'unread';
+		$data['status'] = 'pending';
 		
 		$document->fill($data)->save();
 		
