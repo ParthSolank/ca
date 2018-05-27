@@ -5,6 +5,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use App\Document;
 use App\DocumentFiles;
+use App\User;
 use Validator;
 use JWTAuth;
 use Tymon\JWTAuthExceptions\JWTException;
@@ -101,8 +102,9 @@ class DocumentController extends Controller {
 			
 			$document->update(['name' => 'Document_'.$document->id]);
 			
+			$file_path = $this->filePath($document->user_id);
 			foreach ($request->document_file as $document_file) {
-				$file_name = $document_file->hashName();
+				$file_name = $file_path . $document_file->hashName();
 				//$file_name = $document_file->store('documents');
 				
 				Storage::disk('public_uploads')->put($file_name, file_get_contents($document_file));
@@ -121,7 +123,8 @@ class DocumentController extends Controller {
 				
 				$document->update(['name' => 'Document_'.$document->id]);
 				
-				$file_name = $document_file->hashName();
+				$file_path = $this->filePath($document->user_id);
+				$file_name = $file_path . $document_file->hashName();
 				
 				Storage::disk('public_uploads')->put($file_name, file_get_contents($document_file));
 				$document->files()->create([
@@ -153,8 +156,9 @@ class DocumentController extends Controller {
 		$data = $request->only('document_type');
 		
 		if($request->has('document_file')){
+			$file_path = $this->filePath($document->user_id);
 			foreach ($request->file('document_file') as $document_file) {
-				$file_name = $document_file->hashName();
+				$file_name = $file_path . $document_file->hashName();
 				//$file_name = $document_file->store('documents');
 				
 				Storage::disk('public_uploads')->put($file_name, file_get_contents($document_file));
@@ -173,6 +177,14 @@ class DocumentController extends Controller {
             'document'  => $document,
 			'message'	=> 'Successfully added.'
         ], 200);
+	}
+	
+	public function filePath($user_id)
+	{
+		$user = User::select('parent_user', 'parent_client', 'username')->where('id', $user_id)->first();
+		$client = User::select('username')->where('id', $user->parent_user)->first();
+		$ca = User::select('username')->where('id', $user->parent_client)->first();
+		return $ca->username . '/' . $client->username . '/' . $user->username . '/';
 	}
 	
 	public function destroy($id)

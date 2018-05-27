@@ -67,7 +67,9 @@ class UserController extends Controller {
 		$data['url'] = route('user.store');
 		$user = Auth::user();
 		if($user->inRole('admin')) {
-			$data['clients'] = User::where('parent_user',$user->id)->pluck('name', 'id');
+			$data['clients'] = User::whereHas('roles', function($q){
+				$q->where('slug', 'client');
+			})->where('parent_user',$user->id)->pluck('name', 'id');
 		}
 		
         return view('pages.user.form', compact('data'));

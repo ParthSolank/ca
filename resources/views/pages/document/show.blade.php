@@ -211,19 +211,18 @@ $(function() {
 	
 	$('.doc-view').on('click', function() {
 		var href = $(this).data('href');
-		var html = '<div class="col-lg-6 docs-view"><div class="box box-default">';
-		html += '<div class="box-body" style="height: 450px;">';
+		var html = '<div class="col-lg-12 docs-view"><div class="box box-default">';
+		html += '<div class="box-body" style="height: 500px;">';
 		html += '<iframe src="' + href + '" style="width: 100%; height: 100%;"></iframe>';
 		html += '</div>';
 		html += '<div class="box-footer"><button type="button" class="btn btn-danger pull-right" id="close-doc">Close</button></div>';
 		html += '</div></div>';
 		$('.docs-view').remove();
-		$('.doc-chat').addClass('col-lg-6').after(html);
+		$('.doc-chat').before(html);
 	});
 	
 	$(document).on('click', '#close-doc', function() {
 		$('.docs-view').remove();
-		$('.doc-chat').removeClass('col-lg-6');
 	});
 });
 </script>

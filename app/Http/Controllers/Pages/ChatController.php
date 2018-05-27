@@ -34,17 +34,33 @@ class ChatController extends Controller {
 		));
 		
 		if($user->inRole('admin')) {
-			$query->whereHas('chats.user', function($q) use ($user_id){
-				$q->where('parent_client', $user_id);
+			$query->whereHas('chats', function($q) use ($user_id){
+				$q->whereHas('user', function($q) use ($user_id){
+					$q->where('parent_client', $user_id);
+				})->where('status', 'unread');
 			});
 		} else if($user->inRole('client')){
-			$query->whereHas('chats.user', function($q) use ($user_id){
-				$q->where('parent_user', $user_id);
+			$query->whereHas('chats', function($q) use ($user_id){
+				$q->whereHas('user', function($q) use ($user_id){
+					$q->where('parent_user', $user_id);
+				})->where('status', 'unread');
 			});
+		} else if($user->inRole('staff')){
+			foreach ($user->staffAccess as $staff_access){
+				$client_id = $staff_access->client_id;
+				$document_type = $staff_access->document_type;
+				$query->where(function ($query) use ($client_id, $document_type) {
+					$query->whereHas('chats', function($q) use ($client_id){
+						$q->whereHas('user', function($q) use ($client_id){
+							$q->where('parent_user', $client_id);
+						})->where('status', 'unread');
+					})->whereIn('document_type', explode(',', $document_type));
+				});
+			}
 		}
-		$query->whereHas('chats', function($q){
+		/* $query->whereHas('chats', function($q){
 			$q->where('status', 'unread');
-		});
+		}); */
 
 		return DataTables::eloquent($query)
 		->addIndexColumn()
@@ -96,14 +112,19 @@ class ChatController extends Controller {
 				})->where([
 					['document_id', '=', $document->id],
 					//['user_id', '!=', Auth::user()->id]
-				])->update(['status' => 'read']);;
+				])->update(['status' => 'read']);
 			} else if($user->inRole('client')){
 				Chat::whereHas('user', function($q) use ($user_id){
 					$q->where('parent_user', $user_id);
 				})->where([
 					['document_id', '=', $document->id],
 					//['user_id', '!=', Auth::user()->id]
-				])->update(['status' => 'read']);;
+				])->update(['status' => 'read']);
+			} else if($user->inRole('staff')){
+				Chat::where([
+					['document_id', '=', $document->id],
+					['user_id', '=', $document->user_id]
+				])->update(['status' => 'read']);
 			}
 			
 			$data = Chat::with(array(
@@ -150,6 +171,30 @@ class ChatController extends Controller {
 				$q->where('parent_user', $user_id);
 			})->where('status', 'unread')->count();
 			
+		} else if($user->inRole('staff')){
+			
+			$query_doc = new Document;
+			$query_chat = new Chat;
+			
+			foreach ($user->staffAccess as $staff_access){
+				$client_id = $staff_access->client_id;
+				$document_type = $staff_access->document_type;
+				$query_doc = $query_doc->where(function ($query) use ($client_id, $document_type) {
+					$query->whereHas('user', function($q) use ($client_id, $document_type){
+						$q->where('parent_user', $client_id);
+					})->whereIn('document_type', explode(',', $document_type));
+				});
+				$query_chat = $query_chat->where(function ($query) use ($client_id, $document_type) {
+					$query->whereHas('document', function($q) use ($document_type){
+						$q->whereIn('document_type', explode(',', $document_type));
+					})->whereHas('user', function($q) use ($client_id){
+							$q->where('parent_user', $client_id);
+					});
+				});
+			}
+			
+			$data['unread_doc'] = $query_doc->where('status', 'pending')->count();
+			$data['unread_chat'] = $query_chat->where('status', 'unread')->count();
 		}
 		
 		return response()->json(['success' => true, 'data' => $data]);

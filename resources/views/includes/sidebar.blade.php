@@ -19,6 +19,15 @@
 			</span>
           </a>
         </li>
+		
+		<li class="{{ Request::is('admin/staff') ? 'active' : '' }}">
+          <a href="{{ route('staff.index') }}"><i class="fa fa-skype"></i> 
+			<span>Staff</span>
+            <span class="pull-right-container">
+                <i class="fa fa-angle-left pull-right"></i>
+			</span>
+          </a>
+        </li>
 		@endcan
 		@if(Gate::check('see-only-super') || Gate::check('see-only-admin'))
 		<li class="{{ Request::is('admin/user') ? 'active' : '' }}">
@@ -36,7 +45,7 @@
         </li>
 		@endif
 		
-		@if(Gate::check('see-only-admin') || Gate::check('see-only-client'))
+		@if(Gate::check('see-only-admin') || Gate::check('see-only-client') || Gate::check('see-only-staff'))
 		<li class="{{ Request::is('admin/document') ? 'active' : '' }}">
           <a href="{{ route('document.index') }}"><i class="fa fa-file"></i>
 			<span>Documents</span>

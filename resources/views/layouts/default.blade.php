@@ -34,7 +34,7 @@
 <script src="{{ asset('/dist/js/adminlte.min.js') }}"></script>
 @yield('scripts')
 
-@if(Gate::check('see-only-admin') || Gate::check('see-only-client'))
+@if(Gate::check('see-only-admin') || Gate::check('see-only-client') || Gate::check('see-only-staff'))
 <script type="text/javascript">
 function chat_count(){
 	$.ajax({

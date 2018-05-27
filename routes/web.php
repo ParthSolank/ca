@@ -20,6 +20,8 @@ Route::group(['prefix' => 'admin'], function () {
 	Route::get('/client/getdata', 'Pages\ClientController@getData')->name('client.data');
 	Route::get('/client/{client_id}/users', 'Pages\ClientController@getUsers');
 	Route::resource('client','Pages\ClientController');
+	Route::get('/staff/getdata', 'Pages\StaffController@getData')->name('staff.data');
+	Route::resource('staff','Pages\StaffController');
 	Route::get('/document/getdata', 'Pages\DocumentController@getData')->name('document.data');
 	Route::resource('document','Pages\DocumentController');
 	Route::get('/chat', 'Pages\ChatController@index')->name('chat.index');

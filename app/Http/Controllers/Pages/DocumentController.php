@@ -54,6 +54,22 @@ class DocumentController extends Controller {
 			$query->whereHas('user', function($q) use ($user_id){
 				$q->where('parent_user', $user_id);
 			});
+		} else if($user->inRole('staff')){
+			$query = Document::with(array(
+				'user' => function($q){
+					$q->select('id', 'name');
+				}
+			));
+			
+			foreach ($user->staffAccess as $staff_access){
+				$client_id = $staff_access->client_id;
+				$document_type = $staff_access->document_type;
+				$query->where(function ($query) use ($client_id, $document_type) {
+					$query->whereHas('user', function($q) use ($client_id, $document_type){
+						$q->where('parent_user', $client_id);
+					})->whereIn('document_type', explode(',', $document_type));
+				});
+			}
 		}
 		$query->orderByRaw("FIELD(status , 'pending', 'viewed', 'processed') ASC");
 		$query->orderBy('updated_at', 'DESC');
@@ -109,7 +125,7 @@ class DocumentController extends Controller {
 	
 	public function show(Document $document)
 	{
-		$user = Auth::user();
+		/* $user = Auth::user();
 		if($user->inRole('admin')) {
 			$doc_user = User::find($document->user_id)->parent_client;
 		} else if($user->inRole('client')){
@@ -118,7 +134,7 @@ class DocumentController extends Controller {
 		
 		if (Gate::denies('document-access', $doc_user)) {
 			abort(404);
-		}
+		} */
 		
 		if($document->status == 'pending'){
 			$document->status = 'viewed';

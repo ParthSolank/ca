@@ -31,7 +31,9 @@ class ClientController extends Controller {
 			});
 		} else if($user->inRole('admin')) {
 			$user_id = $user->id;
-			$query = User::where('parent_user', $user_id);
+			$query = User::whereHas('roles', function($q){
+				$q->where('slug', 'client');
+			})->where('parent_user', $user_id);
 		}
 
 		return DataTables::eloquent($query)

@@ -17,6 +17,11 @@ class User extends Authenticatable
         'password', 'remember_token', 'updated_at', 'parent_user', 'parent_client', 'created_at'
     ];
 	
+	public function staffAccess() 
+	{
+        return $this->hasMany('App\StaffAccess');
+    }
+	
 	public function roles()
     {
         return $this->belongsToMany(Role::class, 'role_users');
