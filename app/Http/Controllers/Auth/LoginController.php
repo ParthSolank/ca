@@ -118,7 +118,7 @@ class LoginController extends Controller
 	
 	public function frontLogin(\Illuminate\Http\Request $request)
     {
-		$user =  User::where('username', $request->get('email'))->get();
+		$user =  User::where('username', $request->get('username'))->get();
 		if($user->isNotEmpty()){
 			$user = User::find($user[0]->id);
 			if(!$user->inRole('user')){
