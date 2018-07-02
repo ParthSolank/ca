@@ -13,5 +13,4 @@ let mix = require('laravel-mix');
 
 mix.react('resources/assets/js/app.js', 'public/js')
    .sass('resources/assets/sass/app.scss', 'public/css')
-	.styles(['resources/assets/css/semantic-ui.css',
-        'resources/assets/css/animate.css', 'resources/assets/css/wcst.css'],'public/css/all.css');
+	.styles(['resources/assets/css/semantic-ui.css', 'resources/assets/css/animate.css', 'resources/assets/css/wcst.css'], 'public/css/all.css');
