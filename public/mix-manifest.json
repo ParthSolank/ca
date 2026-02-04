@@ -1,5 +1,22 @@
 {
     "/js/app.js": "/js/app.js",
+    "/images/infotiq-logo.png?cfc63953449f794b750ea7660b791cc5": "/images/infotiq-logo.png?cfc63953449f794b750ea7660b791cc5",
     "/css/app.css": "/css/app.css",
+    "/fonts/lato-latin-italic-400.woff2?e02808f98f5d3c7b329d17b42c43822e": "/fonts/lato-latin-italic-400.woff2?e02808f98f5d3c7b329d17b42c43822e",
+    "/fonts/lato-latin-italic-700.woff2?38cffaecad130ba59ae9547f279e48ef": "/fonts/lato-latin-italic-700.woff2?38cffaecad130ba59ae9547f279e48ef",
+    "/fonts/lato-latin-normal-400.woff2?cd7c081289c3ce85d15d7c3c9cae49e2": "/fonts/lato-latin-normal-400.woff2?cd7c081289c3ce85d15d7c3c9cae49e2",
+    "/fonts/lato-latin-normal-700.woff2?5c6a5a3a3eff3c9f9970bee4dbc4b1ca": "/fonts/lato-latin-normal-700.woff2?5c6a5a3a3eff3c9f9970bee4dbc4b1ca",
+    "/fonts/Montserrat-latin-normal-300.woff2?6aeacb6d6c67f446c6cac96629bb8a7a": "/fonts/Montserrat-latin-normal-300.woff2?6aeacb6d6c67f446c6cac96629bb8a7a",
+    "/fonts/Montserrat-latin-normal-400.woff2?19e595e9726672bc5d41ae37cae845b3": "/fonts/Montserrat-latin-normal-400.woff2?19e595e9726672bc5d41ae37cae845b3",
+    "/fonts/Montserrat-latin-normal-600.woff2?ffde3e627af2a3da0e542f13e96114fc": "/fonts/Montserrat-latin-normal-600.woff2?ffde3e627af2a3da0e542f13e96114fc",
+    "/fonts/Open-sans-latin-italic-400.woff2?ec806460121999bcfb12bc264d46d41e": "/fonts/Open-sans-latin-italic-400.woff2?ec806460121999bcfb12bc264d46d41e",
+    "/fonts/Open-sans-latin-italic-600.woff2?fe6c0e0a84eb03400dc58528fcdaad00": "/fonts/Open-sans-latin-italic-600.woff2?fe6c0e0a84eb03400dc58528fcdaad00",
+    "/fonts/Raleway-latin-italic-400.woff2?4725184796274f1d818eb4a7827d2418": "/fonts/Raleway-latin-italic-400.woff2?4725184796274f1d818eb4a7827d2418",
+    "/fonts/Raleway-latin-normal-300.woff2?614df00d2815a26e8dfb936f75133b1b": "/fonts/Raleway-latin-normal-300.woff2?614df00d2815a26e8dfb936f75133b1b",
+    "/fonts/Raleway-latin-normal-400.woff2?1408ce3e7444623962adbce36e59c6aa": "/fonts/Raleway-latin-normal-400.woff2?1408ce3e7444623962adbce36e59c6aa",
+    "/fonts/Raleway-latin-normal-600.woff2?ae6999d59ada78b4fd4cf128f9d9e82b": "/fonts/Raleway-latin-normal-600.woff2?ae6999d59ada78b4fd4cf128f9d9e82b",
+    "/fonts/Work-sans-latin-normal-400.woff2?c9e0ac9363a22eb6196fe06f2b74ccdf": "/fonts/Work-sans-latin-normal-400.woff2?c9e0ac9363a22eb6196fe06f2b74ccdf",
+    "/fonts/Work-sans-latin-normal-500.woff2?f269cdb5516ab8f706f1f34d1b668647": "/fonts/Work-sans-latin-normal-500.woff2?f269cdb5516ab8f706f1f34d1b668647",
+    "/fonts/Work-sans-latin-normal-600.woff2?1e6f5f2961631373cb454edb2e65c50d": "/fonts/Work-sans-latin-normal-600.woff2?1e6f5f2961631373cb454edb2e65c50d",
     "/css/all.css": "/css/all.css"
 }

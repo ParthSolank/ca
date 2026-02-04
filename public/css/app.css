@@ -1,182 +1,148 @@
 /* ************************************************************************* */
-
 /* ------------------------- Importing google fonts ------------------------ */
-
 /* ************************************************************************* */
-
 /* **** Lato Font **** */
-
 @font-face {
-  font-family: 'Lato';
+  font-family: "Lato";
   font-style: italic;
   font-weight: 400;
-  src: local("Lato Italic"), local("Lato-Italic"), url(/fonts/lato-latin-italic-400.woff2?b45e52f342dc29c8553f51a99f924871) format("woff2");
+  src: local("Lato Italic"), local("Lato-Italic"), url(/fonts/lato-latin-italic-400.woff2?e02808f98f5d3c7b329d17b42c43822e) format("woff2");
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2212, U+2215;
 }
-
 @font-face {
-  font-family: 'Lato';
+  font-family: "Lato";
   font-style: italic;
   font-weight: 700;
-  src: local("Lato Bold Italic"), local("Lato-BoldItalic"), url(/fonts/lato-latin-italic-700.woff2?b4c4170ea2742df9c6ed6735e65f2120) format("woff2");
+  src: local("Lato Bold Italic"), local("Lato-BoldItalic"), url(/fonts/lato-latin-italic-700.woff2?38cffaecad130ba59ae9547f279e48ef) format("woff2");
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2212, U+2215;
 }
-
 @font-face {
-  font-family: 'Lato';
+  font-family: "Lato";
   font-style: normal;
   font-weight: 400;
-  src: local("Lato Regular"), local("Lato-Regular"), url(/fonts/lato-latin-normal-400.woff2?f1a4a058fbba1e35a406188ae7eddaf8) format("woff2");
+  src: local("Lato Regular"), local("Lato-Regular"), url(/fonts/lato-latin-normal-400.woff2?cd7c081289c3ce85d15d7c3c9cae49e2) format("woff2");
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2212, U+2215;
 }
-
 @font-face {
-  font-family: 'Lato';
+  font-family: "Lato";
   font-style: normal;
   font-weight: 700;
-  src: local("Lato Bold"), local("Lato-Bold"), url(/fonts/lato-latin-normal-700.woff2?7fbbfd1610770d594aef639cfefdd0b0) format("woff2");
+  src: local("Lato Bold"), local("Lato-Bold"), url(/fonts/lato-latin-normal-700.woff2?5c6a5a3a3eff3c9f9970bee4dbc4b1ca) format("woff2");
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2212, U+2215;
 }
-
 /* **** Montserrat **** */
-
 @font-face {
-  font-family: 'Montserrat';
+  font-family: "Montserrat";
   font-style: normal;
   font-weight: 300;
-  src: local("Montserrat Light"), local("Montserrat-Light"), url(/fonts/Montserrat-latin-normal-300.woff2?0594021081873b515fca552d67e24528) format("woff2");
+  src: local("Montserrat Light"), local("Montserrat-Light"), url(/fonts/Montserrat-latin-normal-300.woff2?6aeacb6d6c67f446c6cac96629bb8a7a) format("woff2");
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2212, U+2215;
 }
-
 @font-face {
-  font-family: 'Montserrat';
+  font-family: "Montserrat";
   font-style: normal;
   font-weight: 400;
-  src: local("Montserrat Regular"), local("Montserrat-Regular"), url(/fonts/Montserrat-latin-normal-400.woff2?3cec7b57a4690278f391eb27f4e12e88) format("woff2");
+  src: local("Montserrat Regular"), local("Montserrat-Regular"), url(/fonts/Montserrat-latin-normal-400.woff2?19e595e9726672bc5d41ae37cae845b3) format("woff2");
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2212, U+2215;
 }
-
 @font-face {
-  font-family: 'Montserrat';
+  font-family: "Montserrat";
   font-style: normal;
   font-weight: 600;
-  src: local("Montserrat SemiBold"), local("Montserrat-SemiBold"), url(/fonts/Montserrat-latin-normal-600.woff2?01f2b99178701f558ebc81cfa650cd49) format("woff2");
+  src: local("Montserrat SemiBold"), local("Montserrat-SemiBold"), url(/fonts/Montserrat-latin-normal-600.woff2?ffde3e627af2a3da0e542f13e96114fc) format("woff2");
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2212, U+2215;
 }
-
 /* **** Montserrat **** */
-
 @font-face {
-  font-family: 'Open Sans';
+  font-family: "Open Sans";
   font-style: normal;
   font-weight: 400;
-  src: local("Open Sans Regular"), local("OpenSans-Regular"), url(/fonts/Open-sans-latin-italic-400.woff2?cffb686d7d2f4682df8342bd4d276e09) format("woff2");
+  src: local("Open Sans Regular"), local("OpenSans-Regular"), url(/fonts/Open-sans-latin-italic-400.woff2?ec806460121999bcfb12bc264d46d41e) format("woff2");
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2212, U+2215;
 }
-
 @font-face {
-  font-family: 'Open Sans';
+  font-family: "Open Sans";
   font-style: italic;
   font-weight: 600;
-  src: local("Open Sans SemiBold Italic"), local("OpenSans-SemiBoldItalic"), url(/fonts/Open-sans-latin-italic-600.woff2?4950a7205f0b5cefe41fc03ac346e236) format("woff2");
+  src: local("Open Sans SemiBold Italic"), local("OpenSans-SemiBoldItalic"), url(/fonts/Open-sans-latin-italic-600.woff2?fe6c0e0a84eb03400dc58528fcdaad00) format("woff2");
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2212, U+2215;
 }
-
 /* **** Raleway **** */
-
 @font-face {
-  font-family: 'Raleway';
+  font-family: "Raleway";
   font-style: italic;
   font-weight: 400;
-  src: local("Raleway Italic"), local("Raleway-Italic"), url(/fonts/Raleway-latin-italic-400.woff2?de4bb8c8d39843b4d00f591c31e747b4) format("woff2");
+  src: local("Raleway Italic"), local("Raleway-Italic"), url(/fonts/Raleway-latin-italic-400.woff2?4725184796274f1d818eb4a7827d2418) format("woff2");
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2212, U+2215;
 }
-
 @font-face {
-  font-family: 'Raleway';
+  font-family: "Raleway";
   font-style: normal;
   font-weight: 300;
-  src: local("Raleway Light"), local("Raleway-Light"), url(/fonts/Raleway-latin-normal-300.woff2?1acb42d704823f91723455986436f721) format("woff2");
+  src: local("Raleway Light"), local("Raleway-Light"), url(/fonts/Raleway-latin-normal-300.woff2?614df00d2815a26e8dfb936f75133b1b) format("woff2");
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2212, U+2215;
 }
-
 @font-face {
-  font-family: 'Raleway';
+  font-family: "Raleway";
   font-style: normal;
   font-weight: 400;
-  src: local("Raleway"), local("Raleway-Regular"), url(/fonts/Raleway-latin-normal-400.woff2?2075794c8e9e7e48e5fbf1b2313e7adf) format("woff2");
+  src: local("Raleway"), local("Raleway-Regular"), url(/fonts/Raleway-latin-normal-400.woff2?1408ce3e7444623962adbce36e59c6aa) format("woff2");
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2212, U+2215;
 }
-
 @font-face {
-  font-family: 'Raleway';
+  font-family: "Raleway";
   font-style: normal;
   font-weight: 600;
-  src: local("Raleway SemiBold"), local("Raleway-SemiBold"), url(/fonts/Raleway-latin-normal-600.woff2?bd2bb116d8276633fec3aba46fe9d254) format("woff2");
+  src: local("Raleway SemiBold"), local("Raleway-SemiBold"), url(/fonts/Raleway-latin-normal-600.woff2?ae6999d59ada78b4fd4cf128f9d9e82b) format("woff2");
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2212, U+2215;
 }
-
 /* **** Work Sans **** */
-
 @font-face {
-  font-family: 'Work Sans';
+  font-family: "Work Sans";
   font-style: normal;
   font-weight: 400;
-  src: local("Work Sans"), local("WorkSans-Regular"), url(/fonts/Work-sans-latin-normal-400.woff2?011f6e38258d3f22c88254f534c2b308) format("woff2");
+  src: local("Work Sans"), local("WorkSans-Regular"), url(/fonts/Work-sans-latin-normal-400.woff2?c9e0ac9363a22eb6196fe06f2b74ccdf) format("woff2");
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2212, U+2215;
 }
-
 @font-face {
-  font-family: 'Work Sans';
+  font-family: "Work Sans";
   font-style: normal;
   font-weight: 500;
-  src: local("Work Sans Medium"), local("WorkSans-Medium"), url(/fonts/Work-sans-latin-normal-500.woff2?eb21dcd940b9be8108af24f6bb4651a9) format("woff2");
+  src: local("Work Sans Medium"), local("WorkSans-Medium"), url(/fonts/Work-sans-latin-normal-500.woff2?f269cdb5516ab8f706f1f34d1b668647) format("woff2");
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2212, U+2215;
 }
-
 @font-face {
-  font-family: 'Work Sans';
+  font-family: "Work Sans";
   font-style: normal;
   font-weight: 600;
-  src: local("Work Sans SemiBold"), local("WorkSans-SemiBold"), url(/fonts/Work-sans-latin-normal-600.woff2?6be288f5389cadeddd269589a3c2b3f1) format("woff2");
+  src: local("Work Sans SemiBold"), local("WorkSans-SemiBold"), url(/fonts/Work-sans-latin-normal-600.woff2?1e6f5f2961631373cb454edb2e65c50d) format("woff2");
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2212, U+2215;
 }
-
 /* ************************************************************************* */
-
 /* ------------------------- Defining Constants ---------------------------- */
-
 /* ************************************************************************* */
-
 /* ************************************************************************* */
-
 /* ---------------------------- Theme Design ------------------------------- */
-
 /* ************************************************************************* */
-
 @media (min-width: 320px) {
   .segment.mobile-navbar {
     background: transparent !important;
-    z-index: +1;
+    z-index: 1;
     border-bottom: 1px solid rgba(255, 255, 255, 0.15) !important;
     position: absolute;
     width: 100%;
   }
-
   .segment.mobile-navbar .logo img {
     width: 105px !important;
     margin-bottom: -5px !important;
     margin-left: -5px !important;
   }
-
   .segment.mobile-navbar .menu {
     background: transparent !important;
   }
-
   .segment.mobile-navbar .menu .right.menu > .item:last-child {
     border: 1px solid #fff;
   }
-
   .segment.mobile-navbar .menu .right.menu > .item:last-child .menu.transition {
     position: absolute;
     top: 44px;
@@ -185,15 +151,12 @@
     background-color: rgba(255, 255, 255, 0.99) !important;
     z-index: 299;
     overflow: visible;
-    -webkit-box-shadow: 5px 0 10px 2px black;
-            box-shadow: 5px 0 10px 2px black;
+    box-shadow: 5px 0 10px 2px rgb(0, 0, 0);
     text-align: center;
   }
-
   .segment.mobile-navbar .menu .right.menu > .item:last-child .menu.transition .ui.divider {
     margin: 0 !important;
   }
-
   .segment.mobile-navbar .menu .right.menu > .item:last-child .menu.transition .item {
     color: #404040 !important;
     display: inline-block;
@@ -202,12 +165,10 @@
     line-height: 2.5em;
     letter-spacing: 0.2em;
   }
-
   .segment.mobile-navbar .menu .right.menu > .item:last-child .menu.transition .item.active {
     border-bottom: 4px solid #00b5ad;
     border-radius: 0;
   }
-
   .home-header {
     height: auto;
     background-color: #000;
@@ -217,7 +178,6 @@
     width: 100%;
     top: 0;
   }
-
   .home-header .main-heading {
     font-family: "Montserrat", sans-serif;
     font-weight: 600;
@@ -226,14 +186,12 @@
     margin-top: 3.3em !important;
     margin-bottom: 0;
   }
-
   .home-header .sub-heading {
     font-family: "Montserrat", sans-serif;
     font-size: 1.1em !important;
     margin-top: 0.4em !important;
     font-weight: 300;
   }
-
   .home-header .free-signup-button {
     font-family: "Montserrat", sans-serif;
     font-weight: 300;
@@ -242,44 +200,32 @@
     margin-bottom: 2em;
     margin-top: 1em;
   }
-
   .home-header .free-signup-button a {
     color: #fff !important;
   }
-
   .course-tour {
     padding: 4em 1em 7em 1em;
   }
-
   .course-tour h3.header {
     font-family: "Raleway", sans-serif;
     font-weight: 500;
     color: #404040;
     font-size: 1.8em !important;
   }
-
   .course-tour p {
     font-family: "Montserrat", sans-serif;
     color: #6a7173;
     font-weight: 300;
     font-size: 1.2em !important;
   }
-
   .page-header {
     min-height: 182px !important;
     background-color: #000;
     background-size: 100% !important;
-    display: -webkit-box;
-    display: -ms-flexbox;
     display: flex;
-    -webkit-box-pack: center;
-        -ms-flex-pack: center;
-            justify-content: center;
-    -webkit-box-align: center;
-        -ms-flex-align: center;
-            align-items: center;
+    justify-content: center;
+    align-items: center;
   }
-
   .page-header .header {
     font-family: "Raleway", sans-serif;
     font-weight: 600;
@@ -287,7 +233,6 @@
     letter-spacing: 0.3em;
     text-transform: uppercase;
   }
-
   .login-form {
     height: 100%;
     margin-top: 3em !important;
@@ -295,7 +240,6 @@
     padding: 1em !important;
     margin-right: 0 !important;
   }
-
   .form .custom-error {
     font-family: "Montserrat", sans-serif;
     font-weight: 300;
@@ -303,17 +247,14 @@
     letter-spacing: 0.06em;
     font-size: 0.85em !important;
   }
-
   .page-loader {
     border: none !important;
-    -webkit-box-shadow: none !important;
-            box-shadow: none !important;
+    box-shadow: none !important;
     background: rgba(255, 255, 255, 0.9) !important;
     position: absolute !important;
     width: 100%;
     height: 100%;
   }
-
   .page-loader .text.loader {
     background: #fff !important;
     /* box-shadow: 0 0 10px rgba(0,0,0,0.1); */
@@ -323,84 +264,67 @@
     border-radius: 10px;
     line-height: 3em;
   }
-
-  .page-loader .ui.large.loader:before,
-  .page-loader .ui.large.loader:after {
+  .page-loader .ui.large.loader:before, .page-loader .ui.large.loader:after {
     margin: 1em 0em 0em -1.71428571rem !important;
   }
-
   .footer {
     background: #000;
     margin-top: 2em;
   }
 }
-
 @media (min-width: 383px) {
   .home-header .main-heading {
     font-size: 2.2em !important;
     margin-top: 2.3em !important;
   }
-
   .home-header .sub-heading {
     font-size: 1.2em !important;
     margin-top: 0.2em !important;
   }
-
   .home-header .free-signup-button {
     font-size: 0.8em !important;
   }
 }
-
 @media (min-width: 551px) {
   .home-header .main-heading {
     font-size: 2.7em !important;
   }
-
   .home-header .sub-heading {
     font-size: 1.4em !important;
     padding: 0 7%;
   }
-
   .home-header .free-signup-button {
     font-size: 0.8em !important;
   }
 }
-
 @media (min-width: 620px) {
   .home-header .main-heading {
-    font-size: 3.0em !important;
+    font-size: 3em !important;
   }
-
   .home-header .sub-heading {
     font-size: 1.5em !important;
   }
-
   .home-header .free-signup-button {
     font-size: 0.9em !important;
   }
 }
-
 @media (min-width: 769px) {
   .segment.navbar {
     background: #000 !important;
-    z-index: +1;
+    z-index: 1;
     position: absolute;
     width: 100%;
   }
-
   .segment.navbar .menu {
     border: none !important;
   }
-
   .segment.navbar .logo img {
     width: 110px !important;
     margin-bottom: -3px !important;
   }
-
   .segment.navbar .or {
     top: 12% !important;
   }
-
   .home-header .pretitle {
     font-family: "Montserrat", sans-serif;
     font-size: 1.1em !important;
@@ -408,63 +332,50 @@
     margin-top: 9em !important;
     font-weight: 300;
   }
-
   .home-header .main-heading {
     font-size: 3.8em !important;
     margin-top: 0 !important;
   }
-
   .home-header .sub-heading {
     font-size: 1.5em !important;
   }
-
   .home-header .free-signup-button {
     margin-bottom: 5em;
   }
 }
-
 @media (min-width: 992px) {
   .segment.navbar .or {
     top: 11% !important;
   }
-
   .home-header .pretitle {
     font-size: 1.2em !important;
     margin-top: 11em !important;
   }
-
   .home-header .main-heading {
     font-size: 4em !important;
     margin-top: 0.2em !important;
   }
-
   .home-header .sub-heading {
     font-size: 1.7em !important;
     padding: 0;
   }
-
   .home-header .free-signup-button {
     margin-bottom: 7em;
   }
 }
-
 @media (min-width: 1224px) {
   .home-header .pretitle {
     font-size: 1.3em !important;
     margin-top: 11em !important;
   }
-
   .home-header .main-heading {
     font-size: 4.3em !important;
     margin-top: 0.2em !important;
   }
-
   .home-header .sub-heading {
     font-size: 1.8em !important;
   }
-
   .home-header .free-signup-button {
     margin-bottom: 8em;
   }
 }
-

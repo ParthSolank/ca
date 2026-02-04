@@ -1,15 +1,16 @@
 import React from 'react'
-import {render} from 'react-dom'
-import {Provider} from 'react-redux'
+import { createRoot } from 'react-dom/client'
+import { Provider } from 'react-redux'
 import store from './store'
 import Routes from './routes'
 import * as action from './store/actions'
 
 store.dispatch(action.authCheck());
 
-render(
+const container = document.getElementById('app');
+const root = createRoot(container);
+root.render(
     <Provider store={store}>
-        <Routes/>
-    </Provider>,
-    document.getElementById('app')
+        <Routes />
+    </Provider>
 );
