@@ -34,3 +34,11 @@ Route::group(['prefix'=> 'chat'],function(){
 });
 
 Route::get("/documents",'Front\DocumentController@featchDocuments');
+
+Route::group(['prefix'=> 'mongo-notes'],function(){
+    Route::get("/",'Front\MongoNoteController@index');
+    Route::post("/",'Front\MongoNoteController@store');
+    Route::get("/{id}",'Front\MongoNoteController@show');
+	Route::post("/{id}",'Front\MongoNoteController@update');
+	Route::delete("/{id}",'Front\MongoNoteController@destroy');
+});
