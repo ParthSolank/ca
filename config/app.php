@@ -170,6 +170,7 @@ return [
 		Collective\Html\HtmlServiceProvider::class,
 		Yajra\DataTables\DataTablesServiceProvider::class,
 		'Tymon\JWTAuth\Providers\JWTAuthServiceProvider',
+		Jenssegers\Mongodb\MongodbServiceProvider::class,
         /*
          * Application Service Providers...
          */
