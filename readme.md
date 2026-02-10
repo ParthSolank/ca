@@ -21,6 +21,62 @@ Laravel is a web application framework with expressive, elegant syntax. We belie
 
 Laravel is accessible, yet powerful, providing tools needed for large, robust applications.
 
+## MongoDB Setup (Laravel 5.5)
+
+This project can connect to MongoDB using the community MongoDB driver.
+
+### 1) Install dependencies
+
+Make sure the `mongodb` PHP extension is installed and enabled, then install the Laravel MongoDB package:
+
+```
+composer require jenssegers/mongodb:^3.3
+```
+
+### 2) Configure environment variables
+
+Set these in your `.env` file (adjust values for your environment):
+
+```
+DB_CONNECTION=mongodb
+DB_HOST=127.0.0.1
+DB_PORT=27017
+DB_DATABASE=your_database_name
+DB_USERNAME=your_username
+DB_PASSWORD=your_password
+DB_AUTHENTICATION_DATABASE=admin
+```
+
+### 3) Use MongoDB models
+
+In your models, extend the MongoDB Eloquent model:
+
+```
+<?php
+
+namespace App;
+
+use Jenssegers\Mongodb\Eloquent\Model;
+
+class Example extends Model
+{
+    protected $connection = 'mongodb';
+    protected $collection = 'examples';
+}
+```
+
+### 4) Try the sample MongoDB API
+
+This repo includes a simple `mongo-notes` API that uses the `MongoNote` model. Example endpoints:
+
+```
+GET /api/mongo-notes
+POST /api/mongo-notes
+GET /api/mongo-notes/{id}
+POST /api/mongo-notes/{id}
+DELETE /api/mongo-notes/{id}
+```
+
 ## Learning Laravel
 
 Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of any modern web application framework, making it a breeze to get started learning the framework.
